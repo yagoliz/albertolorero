@@ -161,6 +161,17 @@
     .doc img { width: 110px; }
   }
 
+  /* ===== Promo Navidad ===== */
+  .promo { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; padding: 10px 52px 10px 20px; text-align: center; font-size: 14px; color: #fff6ea; background: linear-gradient(90deg, #6e1a1d, #9c2f28 50%, #6e1a1d); }
+  .promo[hidden] { display: none; }
+  .promo-tag { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #f6d9a8; white-space: nowrap; }
+  .promo-text em { color: #f6d9a8; }
+  .promo-count { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.14); white-space: nowrap; }
+  .promo-cta { font-size: 13px; font-weight: 600; padding: 5px 14px; border-radius: 999px; background: #f6d9a8; color: var(--ink); text-decoration: none; white-space: nowrap; transition: background .2s; }
+  .promo-cta:hover { background: #fff; }
+  .promo-close { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: inherit; font-size: 22px; line-height: 1; cursor: pointer; opacity: .7; padding: 4px; }
+  .promo-close:hover { opacity: 1; }
+
   /* ===== Móvil ===== */
   html { -webkit-text-size-adjust: 100%; }
   @media (max-width: 640px) {
@@ -212,6 +223,7 @@
     details { padding: 18px 0; }
     summary { font-size: 21px; }
 
+    .promo { font-size: 13px; padding: 10px 40px 12px 16px; }
     .book form { flex-direction: column; }
     .book input, .book select, .book .btn { width: 100%; min-width: 0; }
   }
@@ -227,6 +239,7 @@
     alberto: { name: "Dr. Alberto Olorera", photo: "5206af4c-0295-4c5f-ad7b-ab2103fad238.png" },
     bablo:   { name: "Dr. Bablo Herce",     photo: "bablo.png" },
     teamPhoto: "both.png",
+    promoEnd: "2026-12-25T23:59:59+01:00",   // la promo de Navidad desaparece sola después de esta fecha
     clinicCity: "Barcelona & Pamplona",
     // quote / detail = castellano · quote_ca / detail_ca = catalán (si falta, se usa el castellano)
     testimonials: [
@@ -262,6 +275,14 @@
   };
 </script>
 <!-- ========================================================= -->
+
+<div class="promo" id="promo" hidden>
+  <span class="promo-tag" data-i18n="promo_tag">🎄 Promoción de Navidad</span>
+  <span class="promo-text" data-i18n="promo_text">Si traes a un amigo, te regalamos una sesión de mantenimiento y un yogur <em>(esta vez con tupper incluido)</em>.</span>
+  <span class="promo-count" id="promoCount"></span>
+  <a class="promo-cta" href="#book" data-i18n="promo_cta">Reservar</a>
+  <button class="promo-close" id="promoClose" type="button" aria-label="Cerrar" data-i18n-attr="aria-label:promo_close">×</button>
+</div>
 
 <nav>
   <div class="wrap">
@@ -568,6 +589,10 @@
 
   // ===== Idiomas (castellano / catalán) =====
   const CA = {
+      "promo_tag": "🎄 Promoció de Nadal",
+      "promo_text": "Si portes un amic, et regalem una sessió de manteniment i un iogurt <em>(aquest cop amb túper inclòs)</em>.",
+      "promo_cta": "Reserva",
+      "promo_close": "Tancar",
       "nav_services": "Tractaments",
       "nav_team": "Equip",
       "nav_method": "El Mètode",
@@ -677,6 +702,24 @@
       "ets a la llista d'espera. Posició: darrere de la mare de l'Alberto, que fa anys que li demana que pari.",
     ]},
   };
+  // Promo de Navidad: visible hasta CONFIG.promoEnd, se puede cerrar
+  const promo = document.getElementById('promo');
+  const promoEnd = new Date(CONFIG.promoEnd);
+  let promoClosed = false; try { promoClosed = sessionStorage.getItem('promoClosed') === '1'; } catch (e) {}
+  function updatePromo() {
+    const left = promoEnd - Date.now();
+    promo.hidden = promoClosed || left <= 0;
+    if (promo.hidden) return;
+    const days = Math.ceil(left / 86400000);
+    document.getElementById('promoCount').textContent = days <= 1
+      ? (lang === 'ca' ? '⏳ Últim dia!' : '⏳ ¡Último día!')
+      : (lang === 'ca' ? '⏳ Queden ' + days + ' dies' : '⏳ Quedan ' + days + ' días');
+  }
+  document.getElementById('promoClose').addEventListener('click', () => {
+    promoClosed = true; promo.hidden = true;
+    try { sessionStorage.setItem('promoClosed', '1'); } catch (e) {}
+  });
+
   let lang = 'es';
   function applyLang(l) {
     lang = l === 'ca' ? 'ca' : 'es';
@@ -695,6 +738,7 @@
     [...dotsBox.children].forEach((d, i) => d.setAttribute('aria-label', UI[lang].review + ' ' + (i + 1)));
     document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
     document.getElementById('toast').textContent = '';
+    updatePromo();
     try { localStorage.setItem('lang', lang); } catch (e) {}
   }
   document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
