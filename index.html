@@ -37,6 +37,10 @@
   nav ul { display: flex; gap: 24px; list-style: none; font-size: 14px; }
   nav ul a { text-decoration: none; color: var(--muted); }
   nav ul a:hover { color: var(--ink); }
+  .nav-right { display: flex; align-items: center; gap: 14px; }
+  .lang { display: flex; border: 1px solid var(--gold-soft); border-radius: 999px; padding: 3px; background: var(--pearl); }
+  .lang button { border: none; background: transparent; font: inherit; font-size: 12px; font-weight: 600; letter-spacing: .08em; padding: 6px 11px; border-radius: 999px; cursor: pointer; color: var(--muted); transition: background .2s, color .2s; }
+  .lang button.active { background: var(--ink); color: var(--pearl); }
   .btn { display: inline-block; background: var(--ink); color: var(--pearl); padding: 14px 28px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 14px; border: none; cursor: pointer; transition: transform .2s, background .2s; }
   .btn:hover { transform: translateY(-2px); background: var(--gold); }
   .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
@@ -169,13 +173,32 @@
     bablo:   { name: "Dr. Bablo Herce",     photo: "bablo.png" },
     teamPhoto: "both.png",
     clinicCity: "Barcelona & Pamplona",
+    // quote / detail = castellano · quote_ca / detail_ca = catalán (si falta, se usa el castellano)
     testimonials: [
-      { name: "Sam", detail: "Amigo de Bablo · Plan Flora", quote: "Conozco a Bablo desde hace años. Antes, quedar con él era planificar la ruta por todos los baños de la ciudad. Ahora me trae yogures en un tupper. Echo de menos la ruta." },
-      { name: "Karl Marx", emoji: "🧔", detail: "Filósofo · Tréveris · Plan Proletario", quote: "Escribí tres tomos sobre el capital y nunca imaginé que alguien lo blanquearía así. Y Bablo, por fin, controla sus propios medios de producción (de yogur). Ich empfehle es. (Alberto, eso significa 'lo recomiendo'. Sigue leyendo.)" },
-      { name: "Amigo Uno",    detail: "Cliente desde 2023",    quote: "Alberto sacó el tema en mi cena de cumpleaños durante tres horas. Pedí cita solo para que parara." },
-      { name: "Amigo Dos",    detail: "Plan Integral Ano Sano", quote: "Fui a por un blanqueamiento y salí con doce yogures caseros. No hice preguntas." },
-      { name: "Amigo Tres",   detail: "Plan Supernova",        quote: "Mi perro ahora me mira diferente. Creo que es respeto." },
-      { name: "Amigo Cuatro", detail: "Brillo Verificado™",    quote: "Mi aro de luz ya no sirve para nada. Lo he devuelto." }
+      { name: "Sam",
+        detail: "Amigo de Bablo · Plan Flora", detail_ca: "Amic d'en Bablo · Pla Flora",
+        quote: "Conozco a Bablo desde hace años. Antes, quedar con él era planificar la ruta por todos los baños de la ciudad. Ahora me trae yogures en un tupper. Echo de menos la ruta.",
+        quote_ca: "Conec en Bablo des de fa anys. Abans, quedar amb ell era planificar la ruta per tots els lavabos de la ciutat. Ara em porta iogurts en un túper. Trobo a faltar la ruta." },
+      { name: "Karl Marx", emoji: "🧔",
+        detail: "Filósofo · Tréveris · Plan Proletario", detail_ca: "Filòsof · Trèveris · Pla Proletari",
+        quote: "Escribí tres tomos sobre el capital y nunca imaginé que alguien lo blanquearía así. Y Bablo, por fin, controla sus propios medios de producción (de yogur). Ich empfehle es. (Alberto, eso significa 'lo recomiendo'. Sigue leyendo.)",
+        quote_ca: "Vaig escriure tres volums sobre el capital i mai no em vaig imaginar que algú el blanquejaria així. I en Bablo, per fi, controla els seus propis mitjans de producció (de iogurt). Ich empfehle es. (Alberto, això vol dir 'ho recomano'. Continua llegint.)" },
+      { name: "Amigo Uno",
+        detail: "Cliente desde 2023", detail_ca: "Client des del 2023",
+        quote: "Alberto sacó el tema en mi cena de cumpleaños durante tres horas. Pedí cita solo para que parara.",
+        quote_ca: "L'Alberto va treure el tema al meu sopar d'aniversari durant tres hores. Vaig demanar cita només perquè parés." },
+      { name: "Amigo Dos",
+        detail: "Plan Integral Ano Sano", detail_ca: "Pla Integral Anus Sa",
+        quote: "Fui a por un blanqueamiento y salí con doce yogures caseros. No hice preguntas.",
+        quote_ca: "Hi vaig anar per un blanqueig i en vaig sortir amb dotze iogurts casolans. No vaig fer preguntes." },
+      { name: "Amigo Tres",
+        detail: "Plan Supernova", detail_ca: "Pla Supernova",
+        quote: "Mi perro ahora me mira diferente. Creo que es respeto.",
+        quote_ca: "Ara el meu gos em mira diferent. Crec que és respecte." },
+      { name: "Amigo Cuatro",
+        detail: "Brillo Verificado™", detail_ca: "Brillantor Verificada™",
+        quote: "Mi aro de luz ya no sirve para nada. Lo he devuelto.",
+        quote_ca: "El meu anell de llum ja no serveix de res. L'he tornat." }
     ]
   };
 </script>
@@ -185,32 +208,38 @@
   <div class="wrap">
     <div class="logo">El Resplandor<span>.</span></div>
     <ul>
-      <li><a href="#services">Tratamientos</a></li>
-      <li><a href="#team">Equipo</a></li>
-      <li><a href="#process">El Método</a></li>
-      <li><a href="#reviews">Resultados</a></li>
+      <li><a href="#services" data-i18n="nav_services">Tratamientos</a></li>
+      <li><a href="#team" data-i18n="nav_team">Equipo</a></li>
+      <li><a href="#process" data-i18n="nav_method">El Método</a></li>
+      <li><a href="#reviews" data-i18n="nav_results">Resultados</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
-    <a class="btn" href="#book">Pide cita</a>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Idioma">
+        <button type="button" data-lang="es">ES</button>
+        <button type="button" data-lang="ca">CA</button>
+      </div>
+      <a class="btn" href="#book" data-i18n="nav_book">Pide cita</a>
+    </div>
   </div>
 </nav>
 
 <header class="hero">
   <div class="wrap">
     <div>
-      <div class="eyebrow">Blanqueamiento Anal y Nutrición<br /><span data-city></span></div>
-      <h1>Soluciones integrales<br /><em>para tu ano.</em></h1>
-      <p class="lead">Por fuera, brillante. Por dentro, fermentado. <b data-alberto></b> se encarga del exterior; <b data-bablo></b>, del interior. Juntos suman cero títulos de medicina y una cantidad preocupante de entusiasmo.</p>
+      <div class="eyebrow" data-i18n="hero_eyebrow">Blanqueamiento Anal y Nutrición<br /><span data-city></span></div>
+      <h1 data-i18n="hero_title">Soluciones integrales<br /><em>para tu ano.</em></h1>
+      <p class="lead" data-i18n="hero_lead">Por fuera, brillante. Por dentro, fermentado. <b data-alberto></b> se encarga del exterior; <b data-bablo></b>, del interior. Juntos suman cero títulos de medicina y una cantidad preocupante de entusiasmo.</p>
       <div class="ctas">
-        <a class="btn" href="#services">Ver tratamientos</a>
-        <a class="btn ghost" href="#reviews">Ver opiniones</a>
+        <a class="btn" href="#services" data-i18n="hero_cta1">Ver tratamientos</a>
+        <a class="btn ghost" href="#reviews" data-i18n="hero_cta2">Ver opiniones</a>
       </div>
     </div>
     <div class="duo">
       <img id="teamPhoto" alt="" />
       <div class="badge">
         <div><strong data-bablo></strong>Interior · Flora</div>
-        <div><strong data-alberto></strong>Exterior · Brillo</div>
+        <div data-i18n="badge_alberto"><strong data-alberto></strong>Exterior · Brillo</div>
       </div>
     </div>
   </div>
@@ -218,83 +247,83 @@
 
 <div class="creds">
   <div class="wrap">
-    <div><strong>0</strong>Títulos de medicina (entre los dos)</div>
-    <div><strong>40</strong>Yogures caseros por semana</div>
-    <div><strong>+4.000</strong>Horas investigando en YouTube</div>
-    <div><strong>∞</strong>Fortasecs (antes de los yogures)</div>
+    <div data-i18n="cred_1"><strong>0</strong>Títulos de medicina (entre los dos)</div>
+    <div data-i18n="cred_2"><strong>40</strong>Yogures caseros por semana</div>
+    <div data-i18n="cred_3"><strong>+4.000</strong>Horas investigando en YouTube</div>
+    <div data-i18n="cred_4"><strong>∞</strong>Fortasecs (antes de los yogures)</div>
   </div>
 </div>
 
 <section id="services">
   <div class="wrap">
-    <div class="eyebrow">Tratamientos</div>
-    <h2 class="section-title">Un enfoque 360°. Bueno, más bien 180°.</h2>
-    <p class="section-sub">Cuidamos tu ano por fuera y por dentro, con un nivel de dedicación que, sinceramente, preocupa a nuestros seres queridos.</p>
+    <div class="eyebrow" data-i18n="nav_services">Tratamientos</div>
+    <h2 class="section-title" data-i18n="svc_title">Un enfoque 360°. Bueno, más bien 180°.</h2>
+    <p class="section-sub" data-i18n="svc_sub">Cuidamos tu ano por fuera y por dentro, con un nivel de dedicación que, sinceramente, preocupa a nuestros seres queridos.</p>
 
     <div class="group">
-      <div class="group-head"><span class="pill">Exterior</span><h3>Blanqueamiento</h3><span>con <span data-alberto></span></span></div>
+      <div class="group-head"><span class="pill">Exterior</span><h3 data-i18n="grp_ext">Blanqueamiento</h3><span data-i18n="grp_ext_with">con <span data-alberto></span></span></div>
       <div class="grid">
         <div class="card">
           <div class="icon">🌒</div>
-          <h3>Luna Creciente</h3>
-          <div class="shade">Tono: Leche de avena suave</div>
-          <p>Nuestro aclarado de iniciación. Sutil. Elegante. Nadie lo notará, que es justo el problema que él intenta resolver.</p>
-          <div class="price">€49.99<small>por nalga</small></div>
+          <h3 data-i18n="t1_name">Luna Creciente</h3>
+          <div class="shade" data-i18n="t1_shade">Tono: Leche de avena suave</div>
+          <p data-i18n="t1_desc">Nuestro aclarado de iniciación. Sutil. Elegante. Nadie lo notará, que es justo el problema que él intenta resolver.</p>
+          <div class="price">€49.99<small data-i18n="t1_note">por nalga</small></div>
         </div>
         <div class="card">
           <div class="icon">🐚</div>
-          <h3>Nácar Imperial</h3>
-          <div class="shade">Tono: Lujo Marbellí</div>
-          <p>Un acabado iridiscente inspirado en el mar. Incluye una consulta gratuita en la que te explica el mar.</p>
-          <div class="price">€149<small>o 3 cómodos plazos de tu dignidad</small></div>
+          <h3 data-i18n="t2_name">Nácar Imperial</h3>
+          <div class="shade" data-i18n="t2_shade">Tono: Lujo Marbellí</div>
+          <p data-i18n="t2_desc">Un acabado iridiscente inspirado en el mar. Incluye una consulta gratuita en la que te explica el mar.</p>
+          <div class="price">€149<small data-i18n="t2_note">o 3 cómodos plazos de tu dignidad</small></div>
         </div>
         <div class="card featured">
           <div class="icon">✨</div>
-          <h3>Porcelana Prestige</h3>
-          <div class="shade">★ El más pedido · Tono: Azulejo de baño</div>
-          <p>Nuestro tratamiento estrella. Más brillante que tu futuro. Más brillante que el futuro de tu ex. Incluye gafas de sol para tu pareja.</p>
-          <div class="price">€399<small>gafas no reembolsables</small></div>
+          <h3 data-i18n="t3_name">Porcelana Prestige</h3>
+          <div class="shade" data-i18n="t3_shade">★ El más pedido · Tono: Azulejo de baño</div>
+          <p data-i18n="t3_desc">Nuestro tratamiento estrella. Más brillante que tu futuro. Más brillante que el futuro de tu ex. Incluye gafas de sol para tu pareja.</p>
+          <div class="price">€399<small data-i18n="t3_note">gafas no reembolsables</small></div>
         </div>
         <div class="card">
           <div class="icon">🌟</div>
           <h3>La Supernova</h3>
-          <div class="shade">Tono: Visible desde el espacio</div>
-          <p>Luminosidad máxima. La NASA nos ha pedido formalmente que paremos. No hemos parado. No disponible cerca de aeropuertos.</p>
-          <div class="price">Precio a consultar<small>(si preguntas, no parará de hablar)</small></div>
+          <div class="shade" data-i18n="t4_shade">Tono: Visible desde el espacio</div>
+          <p data-i18n="t4_desc">Luminosidad máxima. La NASA nos ha pedido formalmente que paremos. No hemos parado. No disponible cerca de aeropuertos.</p>
+          <div class="price" data-i18n="t4_price">Precio a consultar<small>(si preguntas, no parará de hablar)</small></div>
         </div>
       </div>
     </div>
 
     <div class="group flora">
-      <div class="group-head"><span class="pill sage">Interior</span><h3>Nutrición y Flora Intestinal</h3><span>con <span data-bablo></span></span></div>
+      <div class="group-head"><span class="pill sage">Interior</span><h3 data-i18n="grp_int">Nutrición y Flora Intestinal</h3><span data-i18n="grp_int_with">con <span data-bablo></span></span></div>
       <div class="grid">
         <div class="card">
           <div class="icon">💊</div>
-          <h3 class="gone">Protocolo Fortasec</h3>
-          <div class="shade">Descatalogado · Método clásico</div>
-          <p>El tratamiento original del doctor, que lo consumió en cantidades que la farmacia de su barrio todavía recuerda con cariño. Retirado tras el descubrimiento del yogur.</p>
-          <div class="price">Ya no disponible<small>la farmacia le echa de menos</small></div>
+          <h3 class="gone" data-i18n="n1_name">Protocolo Fortasec</h3>
+          <div class="shade" data-i18n="n1_shade">Descatalogado · Método clásico</div>
+          <p data-i18n="n1_desc">El tratamiento original del doctor, que lo consumió en cantidades que la farmacia de su barrio todavía recuerda con cariño. Retirado tras el descubrimiento del yogur.</p>
+          <div class="price" data-i18n="n1_price">Ya no disponible<small>la farmacia le echa de menos</small></div>
         </div>
         <div class="card">
           <div class="icon">🥛</div>
-          <h3>Yogur Batch Cooking</h3>
-          <div class="shade">Tono: Blanco natural, sin azúcar</div>
-          <p>40 yogures caseros cada domingo. Tu nevera ya no tendrá sitio para otra cosa. El doctor asegura que ahora está "mucho mejor". Sus amigos no han podido verificarlo, ni quieren.</p>
-          <div class="price">€3,50<small>por yogur · tupper no incluido</small></div>
+          <h3 data-i18n="n2_name">Yogur Batch Cooking</h3>
+          <div class="shade" data-i18n="n2_shade">Tono: Blanco natural, sin azúcar</div>
+          <p data-i18n="n2_desc">40 yogures caseros cada domingo. Tu nevera ya no tendrá sitio para otra cosa. El doctor asegura que ahora está "mucho mejor". Sus amigos no han podido verificarlo, ni quieren.</p>
+          <div class="price">€3,50<small data-i18n="n2_note">por yogur · tupper no incluido</small></div>
         </div>
         <div class="card">
           <div class="icon">🗺️</div>
-          <h3>Ruta de Baños</h3>
-          <div class="shade">Para pacientes en transición</div>
-          <p>¿Aún no te has pasado al yogur? Un mapa de todos los baños públicos de Barcelona y Pamplona, elaborado con años de trabajo de campo.</p>
-          <div class="price">Gratis<small>es su legado</small></div>
+          <h3 data-i18n="n3_name">Ruta de Baños</h3>
+          <div class="shade" data-i18n="n3_shade">Para pacientes en transición</div>
+          <p data-i18n="n3_desc">¿Aún no te has pasado al yogur? Un mapa de todos los baños públicos de Barcelona y Pamplona, elaborado con años de trabajo de campo.</p>
+          <div class="price" data-i18n="n3_price">Gratis<small>es su legado</small></div>
         </div>
         <div class="card featured">
           <div class="icon">☯️</div>
-          <h3>Plan Integral Ano Sano</h3>
-          <div class="shade">★ Combo · Por fuera y por dentro</div>
-          <p>Porcelana Prestige por fuera, doce yogures por dentro. El único tratamiento que te deja brillante <em>y</em> estable. Armonía total.</p>
-          <div class="price">€499<small>incluye cucharilla</small></div>
+          <h3 data-i18n="n4_name">Plan Integral Ano Sano</h3>
+          <div class="shade" data-i18n="n4_shade">★ Combo · Por fuera y por dentro</div>
+          <p data-i18n="n4_desc">Porcelana Prestige por fuera, doce yogures por dentro. El único tratamiento que te deja brillante <em>y</em> estable. Armonía total.</p>
+          <div class="price">€499<small data-i18n="n4_note">incluye cucharilla</small></div>
         </div>
       </div>
     </div>
@@ -303,15 +332,15 @@
 
 <section id="team" class="team">
   <div class="wrap">
-    <div class="eyebrow">El Equipo</div>
-    <h2 class="section-title">Dos especialistas. Un solo ano.</h2>
+    <div class="eyebrow" data-i18n="team_eyebrow">El Equipo</div>
+    <h2 class="section-title" data-i18n="team_title">Dos especialistas. Un solo ano.</h2>
     <div class="team-grid">
       <div class="doc">
         <img id="albertoPhoto" alt="" />
         <div>
           <h3 data-alberto></h3>
-          <div class="role">Director de Brillo · Exterior</div>
-          <p>Lleva años hablando de un único tema. En cenas, en bodas, en tanatorios. Está aprendiendo alemán leyendo <em>Das Kapital</em> en versión original: va por la página 4.</p>
+          <div class="role" data-i18n="alberto_role">Director de Brillo · Exterior</div>
+          <p data-i18n="alberto_bio">Lleva años hablando de un único tema. En cenas, en bodas, en tanatorios. Está aprendiendo alemán leyendo <em>Das Kapital</em> en versión original: va por la página 4.</p>
         </div>
       </div>
       <div class="doc sage">
@@ -319,7 +348,7 @@
         <div>
           <h3 data-bablo></h3>
           <div class="role">Director de Flora Intestinal · Interior</div>
-          <p>Ex-consumidor profesional de Fortasec. Hoy cocina yogures en tandas industriales cada domingo y afirma estar "mucho mejor". Habla de ello con el mismo volumen que antes.</p>
+          <p data-i18n="bablo_bio">Ex-consumidor profesional de Fortasec. Hoy cocina yogures en tandas industriales cada domingo y afirma estar "mucho mejor". Habla de ello con el mismo volumen que antes.</p>
         </div>
       </div>
     </div>
@@ -328,70 +357,70 @@
 
 <section id="process" class="process">
   <div class="wrap">
-    <div class="eyebrow">El Método Resplandor™</div>
-    <h2 class="section-title">Cuatro pasos hacia la armonía integral</h2>
+    <div class="eyebrow" data-i18n="method_eyebrow">El Método Resplandor™</div>
+    <h2 class="section-title" data-i18n="method_title">Cuatro pasos hacia la armonía integral</h2>
     <div class="steps">
-      <div class="step"><h3>Consulta</h3><p>Una charla de 90 minutos sobre tus objetivos. 85 de ellos son sobre los suyos.</p></div>
-      <div class="step"><h3>Evaluación</h3><p>Alberto examina el exterior con un largo y pensativo "mmm". Bablo pregunta por el interior. No quieres saber cómo.</p></div>
-      <div class="step"><h3>Tratamiento</h3><p>Por fuera, fórmula secreta. Por dentro, yogur casero. Posiblemente ambos sean solo entusiasmo.</p></div>
-      <div class="step"><h3>Equilibrio</h3><p>Sal brillante por fuera y estable por dentro. Técnicamente la misma persona. Espiritualmente, otra.</p></div>
+      <div class="step"><h3>Consulta</h3><p data-i18n="s1_desc">Una charla de 90 minutos sobre tus objetivos. 85 de ellos son sobre los suyos.</p></div>
+      <div class="step"><h3 data-i18n="s2_name">Evaluación</h3><p data-i18n="s2_desc">Alberto examina el exterior con un largo y pensativo "mmm". Bablo pregunta por el interior. No quieres saber cómo.</p></div>
+      <div class="step"><h3 data-i18n="s3_name">Tratamiento</h3><p data-i18n="s3_desc">Por fuera, fórmula secreta. Por dentro, yogur casero. Posiblemente ambos sean solo entusiasmo.</p></div>
+      <div class="step"><h3 data-i18n="s4_name">Equilibrio</h3><p data-i18n="s4_desc">Sal brillante por fuera y estable por dentro. Técnicamente la misma persona. Espiritualmente, otra.</p></div>
     </div>
   </div>
 </section>
 
 <section id="reviews">
   <div class="wrap">
-    <div class="eyebrow">Gente real. Resultados reales.*</div>
+    <div class="eyebrow" data-i18n="rev_eyebrow">Gente real. Resultados reales.*</div>
     <div class="carousel-head">
       <div>
-        <h2 class="section-title">No te fíes solo de su palabra</h2>
-        <p class="section-sub">Te la van a dar igualmente. Varias veces. Esto es lo que dicen nuestros clientes.</p>
+        <h2 class="section-title" data-i18n="rev_title">No te fíes solo de su palabra</h2>
+        <p class="section-sub" data-i18n="rev_sub">Te la van a dar igualmente. Varias veces. Esto es lo que dicen nuestros clientes.</p>
       </div>
       <div class="arrows">
-        <button class="arrow" id="prev" aria-label="Anterior">←</button>
-        <button class="arrow" id="next" aria-label="Siguiente">→</button>
+        <button class="arrow" id="prev" aria-label="Anterior" data-i18n-attr="aria-label:prev">←</button>
+        <button class="arrow" id="next" aria-label="Siguiente" data-i18n-attr="aria-label:next">→</button>
       </div>
     </div>
     <div class="testimonials" id="testimonials"></div>
     <div class="dots" id="dots"></div>
-    <p class="tiny" style="margin-top:16px">*Gente: real (salvo Karl Marx). Resultados: no.</p>
+    <p class="tiny" style="margin-top:16px" data-i18n="rev_note">*Gente: real (salvo Karl Marx). Resultados: no.</p>
   </div>
 </section>
 
 <section id="faq">
   <div class="wrap">
     <div class="eyebrow">FAQ</div>
-    <h2 class="section-title">Preguntas frecuentes</h2>
+    <h2 class="section-title" data-i18n="faq_title">Preguntas frecuentes</h2>
     <div class="faq">
-      <details><summary>¿Son médicos de verdad?</summary><p>Han visto muchos vídeos y tienen bata. Legalmente, no.</p></details>
-      <details><summary>¿Duele?</summary><p>Solo a tu reputación.</p></details>
-      <details><summary>¿Los yogures son caseros?</summary><p>Bablo los hace en tandas de 40 cada domingo. En su nevera ya no cabe otra cosa. En su vida tampoco.</p></details>
-      <details><summary>¿Y el Fortasec?</summary><p>Bablo lo ha dejado. La farmacia de su barrio ha tenido que revisar sus previsiones de ventas para el año que viene.</p></details>
-      <details><summary>¿Alberto habla alemán?</summary><p>Se compró <em>Das Kapital</em> en alemán para aprender. Va por la página 4. Karl Marx le ha dejado una reseña.</p></details>
-      <details><summary>¿Por qué son así?</summary><p>La ciencia todavía lo está estudiando. La financiación es limitada.</p></details>
+      <details><summary data-i18n="faq1_q">¿Son médicos de verdad?</summary><p data-i18n="faq1_a">Han visto muchos vídeos y tienen bata. Legalmente, no.</p></details>
+      <details><summary data-i18n="faq2_q">¿Duele?</summary><p data-i18n="faq2_a">Solo a tu reputación.</p></details>
+      <details><summary data-i18n="faq3_q">¿Los yogures son caseros?</summary><p data-i18n="faq3_a">Bablo los hace en tandas de 40 cada domingo. En su nevera ya no cabe otra cosa. En su vida tampoco.</p></details>
+      <details><summary data-i18n="faq4_q">¿Y el Fortasec?</summary><p data-i18n="faq4_a">Bablo lo ha dejado. La farmacia de su barrio ha tenido que revisar sus previsiones de ventas para el año que viene.</p></details>
+      <details><summary data-i18n="faq5_q">¿Alberto habla alemán?</summary><p data-i18n="faq5_a">Se compró <em>Das Kapital</em> en alemán para aprender. Va por la página 4. Karl Marx le ha dejado una reseña.</p></details>
+      <details><summary data-i18n="faq6_q">¿Por qué son así?</summary><p data-i18n="faq6_a">La ciencia todavía lo está estudiando. La financiación es limitada.</p></details>
     </div>
   </div>
 </section>
 
 <section id="book" class="book">
   <div class="wrap">
-    <div class="eyebrow">Citas</div>
-    <h2 class="section-title">¿Listo para brillar (y estabilizarte)?</h2>
-    <p class="section-sub">Plazas limitadas. Uno está ocupado sacando el tema en eventos sociales y el otro, removiendo yogur.</p>
+    <div class="eyebrow" data-i18n="book_eyebrow">Citas</div>
+    <h2 class="section-title" data-i18n="book_title">¿Listo para brillar (y estabilizarte)?</h2>
+    <p class="section-sub" data-i18n="book_sub">Plazas limitadas. Uno está ocupado sacando el tema en eventos sociales y el otro, removiendo yogur.</p>
     <form id="bookForm">
-      <input type="text" placeholder="Tu nombre" required />
+      <input type="text" placeholder="Tu nombre" data-i18n-attr="placeholder:book_name" required />
       <select required>
-        <option value="">Elige tratamiento</option>
-        <optgroup label="Exterior · Blanqueamiento">
-          <option>Luna Creciente</option>
-          <option>Nácar Imperial</option>
-          <option>Porcelana Prestige</option>
+        <option value="" data-i18n="book_choose">Elige tratamiento</option>
+        <optgroup label="Exterior · Blanqueamiento" data-i18n-attr="label:opt_ext">
+          <option data-i18n="t1_name">Luna Creciente</option>
+          <option data-i18n="t2_name">Nácar Imperial</option>
+          <option data-i18n="t3_name">Porcelana Prestige</option>
           <option>La Supernova</option>
         </optgroup>
-        <optgroup label="Interior · Nutrición">
-          <option>Yogur Batch Cooking</option>
-          <option>Ruta de Baños</option>
-          <option>Plan Integral Ano Sano</option>
+        <optgroup label="Interior · Nutrición" data-i18n-attr="label:opt_int">
+          <option data-i18n="n2_name">Yogur Batch Cooking</option>
+          <option data-i18n="n3_name">Ruta de Baños</option>
+          <option data-i18n="n4_name">Plan Integral Ano Sano</option>
         </optgroup>
       </select>
       <button class="btn" type="submit">Reservar</button>
@@ -402,10 +431,15 @@
 
 <footer>
   <div>© <span id="year"></span> Clínica El Resplandor · <span data-alberto></span> &amp; <span data-bablo></span> · <span data-city></span></div>
-  <div class="parody">Esta web es una parodia hecha por amigos en broma. No es una clínica real, no son médicos reales y no ofrece servicios reales. Por favor, no intentes nada de esto. Fortasec es una marca de su respectivo titular y no tiene ninguna relación con esta web. Karl Marx no ha dejado ninguna reseña (que sepamos).</div>
+  <div class="parody" data-i18n="footer_parody">Esta web es una parodia hecha por amigos en broma. No es una clínica real, no son médicos reales y no ofrece servicios reales. Por favor, no intentes nada de esto. Fortasec es una marca de su respectivo titular y no tiene ninguna relación con esta web. Karl Marx no ha dejado ninguna reseña (que sepamos).</div>
 </footer>
 
 <script>
+  // Guarda el texto original (castellano) antes de rellenar nombres
+  const ES = { title: document.title };
+  document.querySelectorAll('[data-i18n]').forEach(el => { if (!(el.dataset.i18n in ES)) ES[el.dataset.i18n] = el.innerHTML; });
+  document.querySelectorAll('[data-i18n-attr]').forEach(el => { const [a, k] = el.dataset.i18nAttr.split(':'); ES[k] = el.getAttribute(a); });
+
   const fill = (sel, val) => document.querySelectorAll(sel).forEach(el => el.textContent = val);
   fill('[data-alberto]', CONFIG.alberto.name);
   fill('[data-bablo]', CONFIG.bablo.name);
@@ -413,7 +447,7 @@
   document.getElementById('year').textContent = new Date().getFullYear();
 
   const setImg = (id, src, alt) => { const img = document.getElementById(id); img.src = src; img.alt = alt; };
-  setImg('teamPhoto', CONFIG.teamPhoto, CONFIG.bablo.name + ' y ' + CONFIG.alberto.name);
+  setImg('teamPhoto', CONFIG.teamPhoto, CONFIG.bablo.name + ' & ' + CONFIG.alberto.name);
   setImg('albertoPhoto', CONFIG.alberto.photo, CONFIG.alberto.name);
   setImg('babloPhoto', CONFIG.bablo.photo, CONFIG.bablo.name);
 
@@ -423,10 +457,8 @@
     el.className = 'quote';
     const initials = t.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
     el.innerHTML = '<div class="stars">★★★★★</div><blockquote></blockquote><div class="who"><div class="avatar"></div><div><strong></strong><span></span></div></div>';
-    el.querySelector('blockquote').textContent = '"' + t.quote + '"';
     el.querySelector('.avatar').textContent = t.emoji || initials;
     el.querySelector('strong').textContent = t.name;
-    el.querySelector('.who span').textContent = t.detail;
     box.appendChild(el);
   });
 
@@ -437,7 +469,7 @@
   let active = 0;
   cards.forEach((_, i) => {
     const d = document.createElement('button');
-    d.className = 'dot'; d.setAttribute('aria-label', 'Opinión ' + (i + 1));
+    d.className = 'dot';
     d.onclick = () => go(i);
     dotsBox.appendChild(d);
   });
@@ -475,16 +507,147 @@
   box.addEventListener('mouseleave', () => paused = false);
   setInterval(() => { if (!paused) go(active + 1); }, 6000);
 
-  const excuses = [
-    "¡reservado! Es broma. Alberto está explicándole los subtonos a un desconocido en una fiesta.",
-    "solicitud recibida. Te llamarán. Te llamarán mucho.",
-    "estás en lista de espera. Bablo está preparando la tanda de yogures del domingo. Te avisa cuando enfríen.",
-    "estás en lista de espera. Posición: detrás de la madre de Alberto, que lleva años pidiéndole que pare.",
-  ];
+  // ===== Idiomas (castellano / catalán) =====
+  const CA = {
+      "nav_services": "Tractaments",
+      "nav_team": "Equip",
+      "nav_method": "El Mètode",
+      "nav_results": "Resultats",
+      "nav_book": "Demana cita",
+      "hero_eyebrow": "Blanqueig Anal i Nutrició<br /><span data-city></span>",
+      "hero_title": "Solucions integrals<br /><em>per al teu anus.</em>",
+      "hero_lead": "Per fora, brillant. Per dins, fermentat. <b data-alberto></b> s'encarrega de l'exterior; <b data-bablo></b>, de l'interior. Junts sumen zero títols de medicina i una quantitat preocupant d'entusiasme.",
+      "hero_cta1": "Veure tractaments",
+      "hero_cta2": "Veure opinions",
+      "badge_alberto": "<strong data-alberto></strong>Exterior · Brillantor",
+      "cred_1": "<strong>0</strong>Títols de medicina (entre tots dos)",
+      "cred_2": "<strong>40</strong>Iogurts casolans per setmana",
+      "cred_3": "<strong>+4.000</strong>Hores investigant a YouTube",
+      "cred_4": "<strong>∞</strong>Fortasecs (abans dels iogurts)",
+      "svc_title": "Un enfocament 360°. Bé, més aviat 180°.",
+      "svc_sub": "Cuidem el teu anus per fora i per dins, amb un nivell de dedicació que, sincerament, preocupa els nostres éssers estimats.",
+      "grp_ext": "Blanqueig",
+      "grp_ext_with": "amb <span data-alberto></span>",
+      "grp_int": "Nutrició i Flora Intestinal",
+      "grp_int_with": "amb <span data-bablo></span>",
+      "t1_name": "Lluna Creixent",
+      "t1_shade": "To: Llet de civada suau",
+      "t1_desc": "El nostre aclariment d'iniciació. Subtil. Elegant. Ningú no ho notarà, que és justament el problema que ell intenta resoldre.",
+      "t1_note": "per natja",
+      "t2_name": "Nacre Imperial",
+      "t2_shade": "To: Luxe de Marbella",
+      "t2_desc": "Un acabat iridescent inspirat en el mar. Inclou una consulta gratuïta en què t'explica el mar.",
+      "t2_note": "o 3 còmodes terminis de la teva dignitat",
+      "t3_name": "Porcellana Prestige",
+      "t3_shade": "★ El més demanat · To: Rajola de lavabo",
+      "t3_desc": "El nostre tractament estrella. Més brillant que el teu futur. Més brillant que el futur del teu ex. Inclou ulleres de sol per a la teva parella.",
+      "t3_note": "ulleres no reemborsables",
+      "t4_shade": "To: Visible des de l'espai",
+      "t4_desc": "Lluminositat màxima. La NASA ens ha demanat formalment que parem. No hem parat. No disponible a prop d'aeroports.",
+      "t4_price": "Preu a consultar<small>(si preguntes, no pararà de parlar)</small>",
+      "n1_name": "Protocol Fortasec",
+      "n1_shade": "Descatalogat · Mètode clàssic",
+      "n1_desc": "El tractament original del doctor, que el va consumir en quantitats que la farmàcia del seu barri encara recorda amb afecte. Retirat després del descobriment del iogurt.",
+      "n1_price": "Ja no disponible<small>la farmàcia l'enyora</small>",
+      "n2_name": "Iogurt Batch Cooking",
+      "n2_shade": "To: Blanc natural, sense sucre",
+      "n2_desc": "40 iogurts casolans cada diumenge. A la teva nevera ja no hi cabrà res més. El doctor assegura que ara està \"molt millor\". Els seus amics no ho han pogut verificar, ni en tenen ganes.",
+      "n2_note": "per iogurt · túper no inclòs",
+      "n3_name": "Ruta de Lavabos",
+      "n3_shade": "Per a pacients en transició",
+      "n3_desc": "Encara no t'has passat al iogurt? Un mapa de tots els lavabos públics de Barcelona i Pamplona, elaborat amb anys de treball de camp.",
+      "n3_price": "De franc<small>és el seu llegat</small>",
+      "n4_name": "Pla Integral Anus Sa",
+      "n4_shade": "★ Combo · Per fora i per dins",
+      "n4_desc": "Porcellana Prestige per fora, dotze iogurts per dins. L'únic tractament que et deixa brillant <em>i</em> estable. Harmonia total.",
+      "n4_note": "inclou culleradeta",
+      "team_eyebrow": "L'Equip",
+      "team_title": "Dos especialistes. Un sol anus.",
+      "alberto_role": "Director de Brillantor · Exterior",
+      "alberto_bio": "Fa anys que parla d'un únic tema. En sopars, en casaments, en tanatoris. Està aprenent alemany llegint <em>Das Kapital</em> en versió original: va per la pàgina 4.",
+      "bablo_bio": "Exconsumidor professional de Fortasec. Avui cuina iogurts en tandes industrials cada diumenge i afirma que està \"molt millor\". En parla amb el mateix volum que abans.",
+      "method_eyebrow": "El Mètode Resplandor™",
+      "method_title": "Quatre passos cap a l'harmonia integral",
+      "s1_desc": "Una xerrada de 90 minuts sobre els teus objectius. 85 són sobre els seus.",
+      "s2_name": "Avaluació",
+      "s2_desc": "L'Alberto examina l'exterior amb un llarg i pensarós \"mmm\". En Bablo pregunta per l'interior. No vols saber com.",
+      "s3_name": "Tractament",
+      "s3_desc": "Per fora, fórmula secreta. Per dins, iogurt casolà. Possiblement tots dos siguin només entusiasme.",
+      "s4_name": "Equilibri",
+      "s4_desc": "Surt brillant per fora i estable per dins. Tècnicament la mateixa persona. Espiritualment, una altra.",
+      "rev_eyebrow": "Gent real. Resultats reals.*",
+      "rev_title": "No et refiïs només de la seva paraula",
+      "rev_sub": "Te la donaran igualment. Diverses vegades. Això és el que diuen els nostres clients.",
+      "rev_note": "*Gent: real (excepte Karl Marx). Resultats: no.",
+      "faq_title": "Preguntes freqüents",
+      "faq1_q": "Són metges de veritat?",
+      "faq1_a": "Han vist molts vídeos i tenen bata. Legalment, no.",
+      "faq2_q": "Fa mal?",
+      "faq2_a": "Només a la teva reputació.",
+      "faq3_q": "Els iogurts són casolans?",
+      "faq3_a": "En Bablo els fa en tandes de 40 cada diumenge. A la seva nevera ja no hi cap res més. A la seva vida, tampoc.",
+      "faq4_q": "I el Fortasec?",
+      "faq4_a": "En Bablo l'ha deixat. La farmàcia del seu barri ha hagut de revisar les previsions de vendes per a l'any que ve.",
+      "faq5_q": "L'Alberto parla alemany?",
+      "faq5_a": "Es va comprar <em>Das Kapital</em> en alemany per aprendre'n. Va per la pàgina 4. Karl Marx li ha deixat una ressenya.",
+      "faq6_q": "Per què són així?",
+      "faq6_a": "La ciència encara ho està estudiant. El finançament és limitat.",
+      "book_eyebrow": "Cites",
+      "book_title": "A punt per brillar (i estabilitzar-te)?",
+      "book_sub": "Places limitades. Un està ocupat traient el tema en esdeveniments socials i l'altre, remenant iogurt.",
+      "book_choose": "Tria tractament",
+      "footer_parody": "Aquesta web és una paròdia feta per amics en broma. No és una clínica real, no són metges reals i no ofereix serveis reals. Si us plau, no intentis res d'això. Fortasec és una marca del seu respectiu titular i no té cap relació amb aquesta web. Karl Marx no ha deixat cap ressenya (que sapiguem).",
+      "book_name": "El teu nom",
+      "opt_ext": "Exterior · Blanqueig",
+      "opt_int": "Interior · Nutrició",
+      "prev": "Anterior",
+      "next": "Següent",
+      "title": "Clínica El Resplandor · Solucions integrals per al teu anus"
+  };
+  const UI = {
+    es: { review: 'Opinión', excuses: [
+      "¡reservado! Es broma. Alberto está explicándole los subtonos a un desconocido en una fiesta.",
+      "solicitud recibida. Te llamarán. Te llamarán mucho.",
+      "estás en lista de espera. Bablo está preparando la tanda de yogures del domingo. Te avisa cuando enfríen.",
+      "estás en lista de espera. Posición: detrás de la madre de Alberto, que lleva años pidiéndole que pare.",
+    ]},
+    ca: { review: 'Opinió', excuses: [
+      "reservat! És broma. L'Alberto està explicant els subtons a un desconegut en una festa.",
+      "sol·licitud rebuda. Et trucaran. Et trucaran molt.",
+      "ets a la llista d'espera. En Bablo està preparant la tanda de iogurts del diumenge. T'avisarà quan es refredin.",
+      "ets a la llista d'espera. Posició: darrere de la mare de l'Alberto, que fa anys que li demana que pari.",
+    ]},
+  };
+  let lang = 'es';
+  function applyLang(l) {
+    lang = l === 'ca' ? 'ca' : 'es';
+    const t = k => (lang === 'ca' && CA[k] != null) ? CA[k] : ES[k];
+    document.documentElement.lang = lang;
+    document.title = t('title');
+    document.querySelectorAll('[data-i18n]').forEach(el => el.innerHTML = t(el.dataset.i18n));
+    document.querySelectorAll('[data-i18n-attr]').forEach(el => { const [a, k] = el.dataset.i18nAttr.split(':'); el.setAttribute(a, t(k)); });
+    fill('[data-alberto]', CONFIG.alberto.name);
+    fill('[data-bablo]', CONFIG.bablo.name);
+    fill('[data-city]', CONFIG.clinicCity);
+    CONFIG.testimonials.forEach((q, i) => {
+      cards[i].querySelector('blockquote').textContent = '"' + ((lang === 'ca' && q.quote_ca) || q.quote) + '"';
+      cards[i].querySelector('.who span').textContent = (lang === 'ca' && q.detail_ca) || q.detail;
+    });
+    [...dotsBox.children].forEach((d, i) => d.setAttribute('aria-label', UI[lang].review + ' ' + (i + 1)));
+    document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+    document.getElementById('toast').textContent = '';
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+  }
+  document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+  // Idioma inicial: ?lang=ca en la URL > elección guardada > idioma del navegador
+  let saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
+  applyLang(new URLSearchParams(location.search).get('lang') || saved || ((navigator.language || '').startsWith('ca') ? 'ca' : 'es'));
+
   document.getElementById('bookForm').addEventListener('submit', e => {
     e.preventDefault();
     const name = e.target.querySelector('input').value;
-    document.getElementById('toast').textContent = name + ", " + excuses[Math.floor(Math.random() * excuses.length)];
+    const ex = UI[lang].excuses;
+    document.getElementById('toast').textContent = name + ", " + ex[Math.floor(Math.random() * ex.length)];
   });
 </script>
 </body>
