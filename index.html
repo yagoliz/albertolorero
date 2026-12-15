@@ -107,8 +107,22 @@
   .step p { color: var(--muted); font-size: 14px; }
 
   /* Testimonials */
-  .testimonials { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 48px; }
-  .quote { background: var(--pearl); border-radius: 20px; padding: 30px; border: 1px solid var(--gold-soft); display: flex; flex-direction: column; }
+  .carousel-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .arrows { display: flex; gap: 10px; }
+  .arrow { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--ink); background: transparent; color: var(--ink); font-size: 20px; cursor: pointer; transition: background .2s, color .2s, opacity .2s; }
+  .arrow:hover:not(:disabled) { background: var(--ink); color: var(--pearl); }
+  .arrow:disabled { opacity: .25; cursor: default; }
+  #reviews { overflow: hidden; }
+  .testimonials { display: grid; justify-items: center; margin-top: 40px; touch-action: pan-y; user-select: none; }
+  .quote { grid-area: 1 / 1; width: min(400px, 78%); background: var(--pearl); border-radius: 20px; padding: 30px; border: 1px solid var(--gold-soft); display: flex; flex-direction: column; cursor: pointer;
+           transition: transform .6s cubic-bezier(.22,.8,.3,1), opacity .6s, filter .6s, box-shadow .6s, border-color .6s; }
+  .quote.center { cursor: default; border-color: var(--gold); box-shadow: 0 30px 60px -28px rgba(184,147,90,.65); }
+  .quote.side { opacity: .4; filter: saturate(.5); }
+  .quote.side:hover { opacity: .65; }
+  .quote.hidden { opacity: 0; pointer-events: none; }
+  .dots { display: flex; justify-content: center; gap: 8px; margin-top: 28px; }
+  .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--gold-soft); border: none; cursor: pointer; padding: 0; transition: width .25s, background .25s; }
+  .dot.active { width: 24px; background: var(--gold); }
   .stars { color: var(--gold); letter-spacing: 3px; margin-bottom: 12px; }
   .quote blockquote { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-style: italic; line-height: 1.35; margin-bottom: 20px; flex: 1; }
   .who { display: flex; align-items: center; gap: 12px; font-size: 14px; }
@@ -154,7 +168,7 @@
     alberto: { name: "Dr. Alberto Olorero", photo: "5206af4c-0295-4c5f-ad7b-ab2103fad238.png" },
     bablo:   { name: "Dr. Bablo Herce",     photo: "bablo.png" },
     teamPhoto: "both.png",
-    clinicCity: "Barcelona",
+    clinicCity: "Barcelona & Pamplona",
     testimonials: [
       { name: "Sam", detail: "Amigo de Bablo · Plan Flora", quote: "Conozco a Bablo desde hace años. Antes, quedar con él era planificar la ruta por todos los baños de la ciudad. Ahora me trae yogures en un tupper. Echo de menos la ruta." },
       { name: "Karl Marx", emoji: "🧔", detail: "Filósofo · Tréveris · Plan Proletario", quote: "Escribí tres tomos sobre el capital y nunca imaginé que alguien lo blanquearía así. Y Bablo, por fin, controla sus propios medios de producción (de yogur). Ich empfehle es. (Alberto, eso significa 'lo recomiendo'. Sigue leyendo.)" },
@@ -184,7 +198,7 @@
 <header class="hero">
   <div class="wrap">
     <div>
-      <div class="eyebrow">Clínica Holística · Blanqueamiento Anal y Nutrición · <span data-city></span></div>
+      <div class="eyebrow">Blanqueamiento Anal y Nutrición<br /><span data-city></span></div>
       <h1>Soluciones integrales<br /><em>para tu ano.</em></h1>
       <p class="lead">Por fuera, brillante. Por dentro, fermentado. <b data-alberto></b> se encarga del exterior; <b data-bablo></b>, del interior. Juntos suman cero títulos de medicina y una cantidad preocupante de entusiasmo.</p>
       <div class="ctas">
@@ -272,7 +286,7 @@
           <div class="icon">🗺️</div>
           <h3>Ruta de Baños</h3>
           <div class="shade">Para pacientes en transición</div>
-          <p>¿Aún no te has pasado al yogur? Un mapa de todos los baños públicos de <span data-city></span>, elaborado con años de trabajo de campo.</p>
+          <p>¿Aún no te has pasado al yogur? Un mapa de todos los baños públicos de Barcelona y Pamplona, elaborado con años de trabajo de campo.</p>
           <div class="price">Gratis<small>es su legado</small></div>
         </div>
         <div class="card featured">
@@ -328,9 +342,18 @@
 <section id="reviews">
   <div class="wrap">
     <div class="eyebrow">Gente real. Resultados reales.*</div>
-    <h2 class="section-title">No te fíes solo de su palabra</h2>
-    <p class="section-sub">Te la van a dar igualmente. Varias veces. Esto es lo que dicen nuestros clientes.</p>
+    <div class="carousel-head">
+      <div>
+        <h2 class="section-title">No te fíes solo de su palabra</h2>
+        <p class="section-sub">Te la van a dar igualmente. Varias veces. Esto es lo que dicen nuestros clientes.</p>
+      </div>
+      <div class="arrows">
+        <button class="arrow" id="prev" aria-label="Anterior">←</button>
+        <button class="arrow" id="next" aria-label="Siguiente">→</button>
+      </div>
+    </div>
     <div class="testimonials" id="testimonials"></div>
+    <div class="dots" id="dots"></div>
     <p class="tiny" style="margin-top:16px">*Gente: real (salvo Karl Marx). Resultados: no.</p>
   </div>
 </section>
@@ -406,6 +429,51 @@
     el.querySelector('.who span').textContent = t.detail;
     box.appendChild(el);
   });
+
+  // Carrusel infinito centrado
+  const cards = [...box.children];
+  const n = cards.length;
+  const prev = document.getElementById('prev'), next = document.getElementById('next'), dotsBox = document.getElementById('dots');
+  let active = 0;
+  cards.forEach((_, i) => {
+    const d = document.createElement('button');
+    d.className = 'dot'; d.setAttribute('aria-label', 'Opinión ' + (i + 1));
+    d.onclick = () => go(i);
+    dotsBox.appendChild(d);
+  });
+  function render() {
+    const w = cards[0].offsetWidth + 24;
+    cards.forEach((c, i) => {
+      let d = ((i - active) % n + n) % n;
+      if (d > n / 2) d -= n;
+      const abs = Math.abs(d);
+      c.style.transform = 'translateX(' + (d * w) + 'px) scale(' + (d === 0 ? 1 : 0.88) + ')';
+      c.style.zIndex = 10 - abs;
+      c.classList.toggle('center', d === 0);
+      c.classList.toggle('side', abs === 1);
+      c.classList.toggle('hidden', abs > 1);
+    });
+    [...dotsBox.children].forEach((dot, j) => dot.classList.toggle('active', j === active));
+  }
+  function go(k) { active = ((k % n) + n) % n; render(); }
+  cards.forEach((c, i) => c.addEventListener('click', () => { if (i !== active) go(i); }));
+  prev.onclick = () => go(active - 1);
+  next.onclick = () => go(active + 1);
+  window.addEventListener('resize', render);
+  let startX = null;
+  box.addEventListener('pointerdown', e => startX = e.clientX);
+  box.addEventListener('pointerup', e => {
+    if (startX === null) return;
+    const dx = e.clientX - startX; startX = null;
+    if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1));
+  });
+  render();
+
+  // Avance automático cada 6 s (se pausa al pasar el ratón)
+  let paused = false;
+  box.addEventListener('mouseenter', () => paused = true);
+  box.addEventListener('mouseleave', () => paused = false);
+  setInterval(() => { if (!paused) go(active + 1); }, 6000);
 
   const excuses = [
     "¡reservado! Es broma. Alberto está explicándole los subtonos a un desconocido en una fiesta.",
