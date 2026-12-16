@@ -1,594 +1,1725 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Clínica El Resplandor · Soluciones integrales para tu ano</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-<style>
-  :root {
-    --cream: #fbf7f0;
-    --pearl: #fffdf9;
-    --ink: #2b2522;
-    --muted: #7a6f66;
-    --gold: #b8935a;
-    --gold-soft: #e9dcc5;
-    --blush: #f3e4dc;
-    --sage: #8a9a6b;
-    --sage-soft: #e4e9d8;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--ink); line-height: 1.6; }
-  h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 700; line-height: 1.1; }
-  a { color: inherit; }
-  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
-  section { padding: 96px 0; }
-  .eyebrow { text-transform: uppercase; letter-spacing: .22em; font-size: 12px; color: var(--gold); font-weight: 600; }
-  .section-title { font-size: clamp(36px, 5vw, 54px); margin: 10px 0 16px; }
-  .section-sub { color: var(--muted); max-width: 620px; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clínica El Resplandor · Soluciones integrales para tu ano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #fbf7f0;
+      --pearl: #fffdf9;
+      --ink: #2b2522;
+      --muted: #7a6f66;
+      --gold: #b8935a;
+      --gold-soft: #e9dcc5;
+      --blush: #f3e4dc;
+      --sage: #8a9a6b;
+      --sage-soft: #e4e9d8;
+    }
 
-  /* Nav */
-  nav { position: sticky; top: 0; z-index: 10; background: rgba(251,247,240,.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--gold-soft); }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-  .logo { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; letter-spacing: .02em; }
-  .logo span { color: var(--gold); }
-  .logo i { color: var(--sage); font-style: normal; }
-  nav ul { display: flex; gap: 24px; list-style: none; font-size: 14px; }
-  nav ul a { text-decoration: none; color: var(--muted); }
-  nav ul a:hover { color: var(--ink); }
-  .nav-right { display: flex; align-items: center; gap: 14px; }
-  .lang { display: flex; border: 1px solid var(--gold-soft); border-radius: 999px; padding: 3px; background: var(--pearl); }
-  .lang button { border: none; background: transparent; font: inherit; font-size: 12px; font-weight: 600; letter-spacing: .08em; padding: 6px 11px; border-radius: 999px; cursor: pointer; color: var(--muted); transition: background .2s, color .2s; }
-  .lang button.active { background: var(--ink); color: var(--pearl); }
-  .btn { display: inline-block; background: var(--ink); color: var(--pearl); padding: 14px 28px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 14px; border: none; cursor: pointer; transition: transform .2s, background .2s; }
-  .btn:hover { transform: translateY(-2px); background: var(--gold); }
-  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
-  .btn.ghost:hover { background: var(--ink); color: var(--pearl); }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  /* Hero */
-  .hero { padding: 72px 0 104px; }
-  .hero .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
-  .hero h1 { font-size: clamp(46px, 6.5vw, 80px); margin: 16px 0 22px; }
-  .hero h1 em { color: var(--gold); font-style: italic; font-weight: 500; }
-  .hero p.lead { font-size: 18px; color: var(--muted); max-width: 480px; margin-bottom: 32px; }
-  .hero p.lead b { color: var(--ink); font-weight: 600; }
-  .hero .ctas { display: flex; gap: 14px; flex-wrap: wrap; }
-  .duo { position: relative; aspect-ratio: 4/3; border-radius: 28px; overflow: hidden; background: radial-gradient(circle at 50% 35%, #fff 0%, var(--blush) 55%, var(--gold-soft) 100%); box-shadow: 0 30px 80px -30px rgba(184,147,90,.6); display: grid; place-items: center; }
-  .duo img { width: 100%; height: 100%; object-fit: cover; }
-  .duo .badge { position: absolute; bottom: 16px; left: 16px; right: 16px; background: var(--pearl); border-radius: 16px; padding: 12px 18px; font-size: 13px; box-shadow: 0 10px 30px rgba(0,0,0,.08); display: flex; justify-content: space-between; gap: 12px; }
-  .duo .badge strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 19px; }
-  .duo .badge div:last-child { text-align: right; }
-  .tiny { font-size: 11px; color: var(--muted); }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
+    }
 
-  /* Credentials strip */
-  .creds { background: var(--ink); color: var(--pearl); padding: 28px 0; }
-  .creds .wrap { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 20px; text-align: center; font-size: 13px; }
-  .creds strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 30px; color: var(--gold); }
+    h1,
+    h2,
+    h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      line-height: 1.1;
+    }
 
-  /* Services */
-  .group { margin-top: 56px; }
-  .group-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid var(--gold-soft); }
-  .group-head h3 { font-size: 32px; }
-  .group-head span { color: var(--muted); font-size: 14px; }
-  .pill { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; background: var(--gold-soft); color: var(--ink); font-weight: 600; }
-  .pill.sage { background: var(--sage-soft); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 28px; }
-  .card { background: var(--pearl); border: 1px solid var(--gold-soft); border-radius: 20px; padding: 32px 28px; display: flex; flex-direction: column; transition: transform .25s, box-shadow .25s; }
-  .card:hover { transform: translateY(-6px); box-shadow: 0 24px 50px -24px rgba(184,147,90,.55); }
-  .card .icon { font-size: 34px; margin-bottom: 14px; }
-  .card h3 { font-size: 28px; margin-bottom: 6px; }
-  .card .shade { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
-  .card p { color: var(--muted); font-size: 14px; flex: 1; }
-  .card .price { margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--gold-soft); font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; }
-  .card .price small { display: block; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 400; color: var(--muted); }
-  .card.featured { background: var(--ink); color: var(--pearl); border-color: var(--ink); }
-  .card.featured p, .card.featured .price small { color: #cfc5ba; }
-  .card.featured .price { border-color: #4a413c; }
-  .flora .card { border-color: var(--sage-soft); }
-  .flora .card .shade { color: var(--sage); }
-  .flora .card .price { border-color: var(--sage-soft); }
-  .flora .card.featured { background: #3d4630; border-color: #3d4630; }
-  .flora .card.featured .shade { color: #c9d4a8; }
-  .flora .card.featured .price { border-color: #566048; }
-  .card .gone { text-decoration: line-through; opacity: .6; }
+    a {
+      color: inherit;
+    }
 
-  /* Team */
-  .team { background: var(--pearl); }
-  .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; margin-top: 48px; }
-  .doc { display: grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: center; }
-  .doc img { width: 150px; aspect-ratio: 4/5; object-fit: cover; object-position: top; border-radius: 80px 80px 16px 16px; background: var(--blush); }
-  .doc h3 { font-size: 28px; }
-  .doc .role { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin: 4px 0 10px; font-weight: 600; }
-  .doc.sage .role { color: var(--sage); }
-  .doc p { color: var(--muted); font-size: 14px; }
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
-  /* Process */
-  .process { background: var(--blush); }
-  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; margin-top: 48px; counter-reset: step; }
-  .step::before { counter-increment: step; content: "0" counter(step); font-family: 'Cormorant Garamond', serif; font-size: 56px; color: var(--gold); display: block; line-height: 1; margin-bottom: 10px; }
-  .step h3 { font-size: 24px; margin-bottom: 6px; }
-  .step p { color: var(--muted); font-size: 14px; }
+    section {
+      padding: 96px 0;
+    }
 
-  /* Testimonials */
-  .carousel-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
-  .arrows { display: flex; gap: 10px; }
-  .arrow { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--ink); background: transparent; color: var(--ink); font-size: 20px; cursor: pointer; transition: background .2s, color .2s, opacity .2s; }
-  .arrow:hover:not(:disabled) { background: var(--ink); color: var(--pearl); }
-  .arrow:disabled { opacity: .25; cursor: default; }
-  #reviews { overflow: hidden; }
-  .testimonials { display: grid; justify-items: center; margin-top: 40px; touch-action: pan-y; user-select: none; }
-  .quote { grid-area: 1 / 1; width: min(400px, 78%); background: var(--pearl); border-radius: 20px; padding: 30px; border: 1px solid var(--gold-soft); display: flex; flex-direction: column; cursor: pointer;
-           transition: transform .6s cubic-bezier(.22,.8,.3,1), opacity .6s, filter .6s, box-shadow .6s, border-color .6s; }
-  .quote.center { cursor: default; border-color: var(--gold); box-shadow: 0 30px 60px -28px rgba(184,147,90,.65); }
-  .quote.side { opacity: .4; filter: saturate(.5); }
-  .quote.side:hover { opacity: .65; }
-  .quote.hidden { opacity: 0; pointer-events: none; }
-  .dots { display: flex; justify-content: center; gap: 8px; margin-top: 28px; }
-  .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--gold-soft); border: none; cursor: pointer; padding: 0; transition: width .25s, background .25s; }
-  .dot.active { width: 24px; background: var(--gold); }
-  .stars { color: var(--gold); letter-spacing: 3px; margin-bottom: 12px; }
-  .quote blockquote { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-style: italic; line-height: 1.35; margin-bottom: 20px; flex: 1; }
-  .who { display: flex; align-items: center; gap: 12px; font-size: 14px; }
-  .avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--gold-soft); display: grid; place-items: center; font-weight: 600; color: var(--ink); flex-shrink: 0; }
-  .who span { display: block; color: var(--muted); font-size: 12px; }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: .22em;
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 600;
+    }
 
-  /* FAQ */
-  .faq { max-width: 760px; margin-top: 40px; }
-  details { border-bottom: 1px solid var(--gold-soft); padding: 22px 0; }
-  summary { cursor: pointer; font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; list-style: none; position: relative; padding-right: 32px; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; color: var(--gold); position: absolute; right: 0; top: 0; }
-  details[open] summary::after { content: "–"; }
-  details p { color: var(--muted); margin-top: 10px; }
+    .section-title {
+      font-size: clamp(36px, 5vw, 54px);
+      margin: 10px 0 16px;
+    }
 
-  /* Booking */
-  .book { background: var(--ink); color: var(--pearl); text-align: center; }
-  .book .section-sub { margin: 0 auto 36px; color: #cfc5ba; }
-  .book form { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; max-width: 680px; margin: 0 auto; }
-  .book input, .book select { padding: 14px 18px; border-radius: 999px; border: 1px solid #4a413c; background: #3a322e; color: var(--pearl); font: inherit; font-size: 14px; min-width: 200px; }
-  .book .btn { background: var(--gold); }
-  .book .btn:hover { background: var(--pearl); color: var(--ink); }
-  #toast { margin-top: 24px; min-height: 24px; color: var(--gold); font-style: italic; }
+    .section-sub {
+      color: var(--muted);
+      max-width: 620px;
+    }
 
-  footer { padding: 32px 0; text-align: center; font-size: 12px; color: var(--muted); }
-  footer .parody { font-size: 10px; opacity: .7; margin-top: 8px; max-width: 720px; margin-left: auto; margin-right: auto; }
+    /* Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(251, 247, 240, .85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--gold-soft);
+    }
 
-  @media (max-width: 860px) {
-    .hero .wrap { grid-template-columns: 1fr; }
-    nav ul { display: none; }
-    .doc { grid-template-columns: 110px 1fr; }
-    .doc img { width: 110px; }
-  }
+    nav .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
 
-  /* ===== Promo Navidad ===== */
-  .promo { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; padding: 10px 52px 10px 20px; text-align: center; font-size: 14px; color: #fff6ea; background: linear-gradient(90deg, #6e1a1d, #9c2f28 50%, #6e1a1d); }
-  .promo[hidden] { display: none; }
-  .promo-tag { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #f6d9a8; white-space: nowrap; }
-  .promo-text em { color: #f6d9a8; }
-  .promo-count { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.14); white-space: nowrap; }
-  .promo-cta { font-size: 13px; font-weight: 600; padding: 5px 14px; border-radius: 999px; background: #f6d9a8; color: var(--ink); text-decoration: none; white-space: nowrap; transition: background .2s; }
-  .promo-cta:hover { background: #fff; }
-  .promo-close { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: inherit; font-size: 22px; line-height: 1; cursor: pointer; opacity: .7; padding: 4px; }
-  .promo-close:hover { opacity: 1; }
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
 
-  /* ===== Móvil ===== */
-  html { -webkit-text-size-adjust: 100%; }
-  @media (max-width: 640px) {
-    section { padding: 64px 0; }
-    .wrap { padding: 0 20px; }
-    .section-title { font-size: 34px; }
+    .logo span {
+      color: var(--gold);
+    }
 
-    nav .wrap { height: 60px; gap: 10px; }
-    .logo { font-size: 21px; white-space: nowrap; }
-    .nav-right { gap: 8px; }
-    .lang button { padding: 5px 9px; font-size: 11px; }
-    nav .btn { padding: 9px 14px; font-size: 13px; white-space: nowrap; }
+    .logo i {
+      color: var(--sage);
+      font-style: normal;
+    }
 
-    .hero { padding: 36px 0 56px; }
-    .hero .wrap { gap: 32px; }
-    .hero h1 { font-size: 46px; margin: 12px 0 16px; }
-    .hero p.lead { font-size: 16px; margin-bottom: 24px; }
-    .hero .ctas .btn { flex: 1; text-align: center; padding: 13px 16px; }
-    .duo { border-radius: 20px; }
-    .duo .badge { left: 10px; right: 10px; bottom: 10px; padding: 8px 12px; font-size: 11px; }
-    .duo .badge strong { font-size: 15px; }
+    nav ul {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      font-size: 14px;
+    }
 
-    .creds { padding: 24px 0; }
-    .creds .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 12px; font-size: 12px; }
-    .creds strong { font-size: 26px; }
+    nav ul a {
+      text-decoration: none;
+      color: var(--muted);
+    }
 
-    .group { margin-top: 40px; }
-    .group-head h3 { font-size: 26px; }
-    .grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin: 20px -20px 0; padding: 4px 20px 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-    .grid::-webkit-scrollbar { display: none; }
-    .grid .card { flex: 0 0 82%; scroll-snap-align: center; padding: 26px 22px; }
-    .card:hover { transform: none; box-shadow: none; }
+    nav ul a:hover {
+      color: var(--ink);
+    }
 
-    .team-grid { gap: 36px; margin-top: 32px; }
-    .doc { grid-template-columns: 96px 1fr; gap: 18px; align-items: start; }
-    .doc img { width: 96px; }
-    .doc h3 { font-size: 24px; }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
 
-    .steps { grid-template-columns: 1fr 1fr; gap: 28px 20px; margin-top: 32px; }
-    .step::before { font-size: 42px; }
-    .step h3 { font-size: 21px; }
+    .lang {
+      display: flex;
+      border: 1px solid var(--gold-soft);
+      border-radius: 999px;
+      padding: 3px;
+      background: var(--pearl);
+    }
 
-    .carousel-head .arrows { display: none; }
-    .testimonials { margin-top: 28px; }
-    .quote { padding: 24px; }
-    .quote blockquote { font-size: 20px; }
+    .lang button {
+      border: none;
+      background: transparent;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      color: var(--muted);
+      transition: background .2s, color .2s;
+    }
 
-    .faq { margin-top: 24px; }
-    details { padding: 18px 0; }
-    summary { font-size: 21px; }
+    .lang button.active {
+      background: var(--ink);
+      color: var(--pearl);
+    }
 
-    .promo { font-size: 13px; padding: 10px 40px 12px 16px; }
-    .book form { flex-direction: column; }
-    .book input, .book select, .book .btn { width: 100%; min-width: 0; }
-  }
-</style>
+    .btn {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--pearl);
+      padding: 14px 28px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      transition: transform .2s, background .2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: var(--gold);
+    }
+
+    .btn.ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+    }
+
+    .btn.ghost:hover {
+      background: var(--ink);
+      color: var(--pearl);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 104px;
+    }
+
+    .hero .wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(46px, 6.5vw, 80px);
+      margin: 16px 0 22px;
+    }
+
+    .hero h1 em {
+      color: var(--gold);
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .hero p.lead {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 32px;
+    }
+
+    .hero p.lead b {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .hero .ctas {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .duo {
+      position: relative;
+      aspect-ratio: 4/3;
+      border-radius: 28px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #fff 0%, var(--blush) 55%, var(--gold-soft) 100%);
+      box-shadow: 0 30px 80px -30px rgba(184, 147, 90, .6);
+      display: grid;
+      place-items: center;
+    }
+
+    .duo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .duo .badge {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      background: var(--pearl);
+      border-radius: 16px;
+      padding: 12px 18px;
+      font-size: 13px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .duo .badge strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+    }
+
+    .duo .badge div:last-child {
+      text-align: right;
+    }
+
+    .tiny {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Credentials strip */
+    .creds {
+      background: var(--ink);
+      color: var(--pearl);
+      padding: 28px 0;
+    }
+
+    .creds .wrap {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 20px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .creds strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      color: var(--gold);
+    }
+
+    /* Services */
+    .group {
+      margin-top: 56px;
+    }
+
+    .group-head {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--gold-soft);
+    }
+
+    .group-head h3 {
+      font-size: 32px;
+    }
+
+    .group-head span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .pill {
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .pill.sage {
+      background: var(--sage-soft);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 28px;
+    }
+
+    .card {
+      background: var(--pearl);
+      border: 1px solid var(--gold-soft);
+      border-radius: 20px;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 50px -24px rgba(184, 147, 90, .55);
+    }
+
+    .card .icon {
+      font-size: 34px;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+
+    .card .shade {
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+      flex: 1;
+    }
+
+    .card .price {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--gold-soft);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    .card .price small {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .card.featured {
+      background: var(--ink);
+      color: var(--pearl);
+      border-color: var(--ink);
+    }
+
+    .card.featured p,
+    .card.featured .price small {
+      color: #cfc5ba;
+    }
+
+    .card.featured .price {
+      border-color: #4a413c;
+    }
+
+    .flora .card {
+      border-color: var(--sage-soft);
+    }
+
+    .flora .card .shade {
+      color: var(--sage);
+    }
+
+    .flora .card .price {
+      border-color: var(--sage-soft);
+    }
+
+    .flora .card.featured {
+      background: #3d4630;
+      border-color: #3d4630;
+    }
+
+    .flora .card.featured .shade {
+      color: #c9d4a8;
+    }
+
+    .flora .card.featured .price {
+      border-color: #566048;
+    }
+
+    .card .gone {
+      text-decoration: line-through;
+      opacity: .6;
+    }
+
+    /* Team */
+    .team {
+      background: var(--pearl);
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+      margin-top: 48px;
+    }
+
+    .doc {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .doc img {
+      width: 150px;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 80px 80px 16px 16px;
+      background: var(--blush);
+    }
+
+    .doc h3 {
+      font-size: 28px;
+    }
+
+    .doc .role {
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 4px 0 10px;
+      font-weight: 600;
+    }
+
+    .doc.sage .role {
+      color: var(--sage);
+    }
+
+    .doc p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Process */
+    .process {
+      background: var(--blush);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 32px;
+      margin-top: 48px;
+      counter-reset: step;
+    }
+
+    .step::before {
+      counter-increment: step;
+      content: "0" counter(step);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 56px;
+      color: var(--gold);
+      display: block;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .step h3 {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Testimonials */
+    .carousel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .arrows {
+      display: flex;
+      gap: 10px;
+    }
+
+    .arrow {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      font-size: 20px;
+      cursor: pointer;
+      transition: background .2s, color .2s, opacity .2s;
+    }
+
+    .arrow:hover:not(:disabled) {
+      background: var(--ink);
+      color: var(--pearl);
+    }
+
+    .arrow:disabled {
+      opacity: .25;
+      cursor: default;
+    }
+
+    #reviews {
+      overflow: hidden;
+    }
+
+    .testimonials {
+      display: grid;
+      justify-items: center;
+      margin-top: 40px;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .quote {
+      grid-area: 1 / 1;
+      width: min(400px, 78%);
+      background: var(--pearl);
+      border-radius: 20px;
+      padding: 30px;
+      border: 1px solid var(--gold-soft);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform .6s cubic-bezier(.22, .8, .3, 1), opacity .6s, filter .6s, box-shadow .6s, border-color .6s;
+    }
+
+    .quote.center {
+      cursor: default;
+      border-color: var(--gold);
+      box-shadow: 0 30px 60px -28px rgba(184, 147, 90, .65);
+    }
+
+    .quote.side {
+      opacity: .4;
+      filter: saturate(.5);
+    }
+
+    .quote.side:hover {
+      opacity: .65;
+    }
+
+    .quote.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 28px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: width .25s, background .25s;
+    }
+
+    .dot.active {
+      width: 24px;
+      background: var(--gold);
+    }
+
+    .stars {
+      color: var(--gold);
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+    }
+
+    .quote blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-style: italic;
+      line-height: 1.35;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .who {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      display: grid;
+      place-items: center;
+      font-weight: 600;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .who span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* FAQ */
+    .faq {
+      max-width: 760px;
+      margin-top: 40px;
+    }
+
+    details {
+      border-bottom: 1px solid var(--gold-soft);
+      padding: 22px 0;
+    }
+
+    summary {
+      cursor: pointer;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 700;
+      list-style: none;
+      position: relative;
+      padding-right: 32px;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      color: var(--gold);
+      position: absolute;
+      right: 0;
+      top: 0;
+    }
+
+    details[open] summary::after {
+      content: "–";
+    }
+
+    details p {
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* Booking */
+    .book {
+      background: var(--ink);
+      color: var(--pearl);
+      text-align: center;
+    }
+
+    .book .section-sub {
+      margin: 0 auto 36px;
+      color: #cfc5ba;
+    }
+
+    .book form {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .book input,
+    .book select {
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: 1px solid #4a413c;
+      background: #3a322e;
+      color: var(--pearl);
+      font: inherit;
+      font-size: 14px;
+      min-width: 200px;
+    }
+
+    .book .btn {
+      background: var(--gold);
+    }
+
+    .book .btn:hover {
+      background: var(--pearl);
+      color: var(--ink);
+    }
+
+    #toast {
+      margin-top: 24px;
+      min-height: 24px;
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    footer {
+      padding: 32px 0;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    footer .parody {
+      font-size: 10px;
+      opacity: .7;
+      margin-top: 8px;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    @media (max-width: 860px) {
+      .hero .wrap {
+        grid-template-columns: 1fr;
+      }
+
+      nav ul {
+        display: none;
+      }
+
+      .doc {
+        grid-template-columns: 110px 1fr;
+      }
+
+      .doc img {
+        width: 110px;
+      }
+    }
+
+    /* ===== Promo Navidad ===== */
+    .promo {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 14px;
+      padding: 10px 52px 10px 20px;
+      text-align: center;
+      font-size: 14px;
+      color: #fff6ea;
+      background: linear-gradient(90deg, #6e1a1d, #9c2f28 50%, #6e1a1d);
+    }
+
+    .promo[hidden] {
+      display: none;
+    }
+
+    .promo-tag {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #f6d9a8;
+      white-space: nowrap;
+    }
+
+    .promo-text em {
+      color: #f6d9a8;
+    }
+
+    .promo-count {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .14);
+      white-space: nowrap;
+    }
+
+    .promo-cta {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #f6d9a8;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background .2s;
+    }
+
+    .promo-cta:hover {
+      background: #fff;
+    }
+
+    .promo-close {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: inherit;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      opacity: .7;
+      padding: 4px;
+    }
+
+    .promo-close:hover {
+      opacity: 1;
+    }
+
+    /* ===== Newsletter (overlay) ===== */
+    .nl {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: rgba(43, 37, 34, .55);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      transition: opacity .35s;
+    }
+
+    .nl[hidden] {
+      display: none;
+    }
+
+    .nl.show {
+      opacity: 1;
+    }
+
+    .nl-box {
+      position: relative;
+      width: min(460px, 100%);
+      max-height: calc(100vh - 32px);
+      overflow-y: auto;
+      background: var(--pearl);
+      border-radius: 24px;
+      padding: 40px 34px 30px;
+      text-align: center;
+      box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .5);
+      transform: translateY(16px) scale(.97);
+      transition: transform .35s cubic-bezier(.22, .8, .3, 1);
+    }
+
+    .nl.show .nl-box {
+      transform: none;
+    }
+
+    .nl-eye {
+      font-size: 46px;
+      line-height: 1;
+      margin-bottom: 12px;
+      display: inline-block;
+      animation: blink 4s infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      92%,
+      100% {
+        transform: scaleY(1);
+      }
+
+      95% {
+        transform: scaleY(.1);
+      }
+    }
+
+    .nl-box h3 {
+      font-size: 34px;
+      margin: 8px 0 12px;
+    }
+
+    .nl-box p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .nl-list {
+      list-style: none;
+      margin: 18px 0 22px;
+      font-size: 14px;
+      text-align: left;
+      display: grid;
+      gap: 8px;
+      padding: 14px 18px;
+      background: var(--cream);
+      border-radius: 14px;
+    }
+
+    .nl-list li::before {
+      content: "✦ ";
+      color: var(--gold);
+    }
+
+    .nl-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nl-form input {
+      flex: 1;
+      min-width: 0;
+      padding: 13px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-soft);
+      background: #fff;
+      font: inherit;
+      font-size: 14px;
+    }
+
+    .nl-form input:focus {
+      outline: 2px solid var(--gold);
+      outline-offset: 1px;
+    }
+
+    .nl-fine {
+      font-size: 11px !important;
+      margin-top: 10px;
+      opacity: .8;
+    }
+
+    .nl-no {
+      margin-top: 14px;
+      background: none;
+      border: none;
+      font: inherit;
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .nl-x {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: none;
+      border: none;
+      font-size: 24px;
+      line-height: 1;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nl-done h3 {
+      margin-top: 0;
+    }
+
+    /* ===== Móvil ===== */
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (max-width: 640px) {
+      section {
+        padding: 64px 0;
+      }
+
+      .wrap {
+        padding: 0 20px;
+      }
+
+      .section-title {
+        font-size: 34px;
+      }
+
+      nav .wrap {
+        height: 60px;
+        gap: 10px;
+      }
+
+      .logo {
+        font-size: 21px;
+        white-space: nowrap;
+      }
+
+      .nav-right {
+        gap: 8px;
+      }
+
+      .lang button {
+        padding: 5px 9px;
+        font-size: 11px;
+      }
+
+      nav .btn {
+        padding: 9px 14px;
+        font-size: 13px;
+        white-space: nowrap;
+      }
+
+      .hero {
+        padding: 36px 0 56px;
+      }
+
+      .hero .wrap {
+        gap: 32px;
+      }
+
+      .hero h1 {
+        font-size: 46px;
+        margin: 12px 0 16px;
+      }
+
+      .hero p.lead {
+        font-size: 16px;
+        margin-bottom: 24px;
+      }
+
+      .hero .ctas .btn {
+        flex: 1;
+        text-align: center;
+        padding: 13px 16px;
+      }
+
+      .duo {
+        border-radius: 20px;
+      }
+
+      .duo .badge {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        padding: 8px 12px;
+        font-size: 11px;
+      }
+
+      .duo .badge strong {
+        font-size: 15px;
+      }
+
+      .creds {
+        padding: 24px 0;
+      }
+
+      .creds .wrap {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px 12px;
+        font-size: 12px;
+      }
+
+      .creds strong {
+        font-size: 26px;
+      }
+
+      .group {
+        margin-top: 40px;
+      }
+
+      .group-head h3 {
+        font-size: 26px;
+      }
+
+      .grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 14px;
+        margin: 20px -20px 0;
+        padding: 4px 20px 16px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .grid::-webkit-scrollbar {
+        display: none;
+      }
+
+      .grid .card {
+        flex: 0 0 82%;
+        scroll-snap-align: center;
+        padding: 26px 22px;
+      }
+
+      .card:hover {
+        transform: none;
+        box-shadow: none;
+      }
+
+      .team-grid {
+        gap: 36px;
+        margin-top: 32px;
+      }
+
+      .doc {
+        grid-template-columns: 96px 1fr;
+        gap: 18px;
+        align-items: start;
+      }
+
+      .doc img {
+        width: 96px;
+      }
+
+      .doc h3 {
+        font-size: 24px;
+      }
+
+      .steps {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px 20px;
+        margin-top: 32px;
+      }
+
+      .step::before {
+        font-size: 42px;
+      }
+
+      .step h3 {
+        font-size: 21px;
+      }
+
+      .carousel-head .arrows {
+        display: none;
+      }
+
+      .testimonials {
+        margin-top: 28px;
+      }
+
+      .quote {
+        padding: 24px;
+      }
+
+      .quote blockquote {
+        font-size: 20px;
+      }
+
+      .faq {
+        margin-top: 24px;
+      }
+
+      details {
+        padding: 18px 0;
+      }
+
+      summary {
+        font-size: 21px;
+      }
+
+      .promo {
+        font-size: 13px;
+        padding: 10px 40px 12px 16px;
+      }
+
+      .nl-box {
+        padding: 34px 22px 24px;
+        border-radius: 20px;
+      }
+
+      .nl-box h3 {
+        font-size: 29px;
+      }
+
+      .nl-form {
+        flex-direction: column;
+      }
+
+      .book form {
+        flex-direction: column;
+      }
+
+      .book input,
+      .book select,
+      .book .btn {
+        width: 100%;
+        min-width: 0;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<!-- =========================================================
-     EDITA ESTE BLOQUE: nombres, fotos, ciudad, testimonios
+  <!-- =========================================================
+     Reviews, Testimonies, and so on
      ========================================================= -->
-<script>
-  const CONFIG = {
-    alberto: { name: "Dr. Alberto Olorera", photo: "5206af4c-0295-4c5f-ad7b-ab2103fad238.png" },
-    bablo:   { name: "Dr. Bablo Herce",     photo: "bablo.png" },
-    teamPhoto: "both.png",
-    promoEnd: "2026-12-25T23:59:59+01:00",   // la promo de Navidad desaparece sola después de esta fecha
-    clinicCity: "Barcelona & Pamplona",
-    // quote / detail = castellano · quote_ca / detail_ca = catalán (si falta, se usa el castellano)
-    testimonials: [
-      { name: "Sam",
-        detail: "Amigo de Bablo · Plan Flora", detail_ca: "Amic d'en Bablo · Pla Flora",
-        quote: "Conozco a Bablo desde hace años. Antes, quedar con él era planificar la ruta por todos los baños de la ciudad. Ahora me trae yogures en un tupper. Echo de menos la ruta.",
-        quote_ca: "Conec en Bablo des de fa anys. Abans, quedar amb ell era planificar la ruta per tots els lavabos de la ciutat. Ara em porta iogurts en un túper. Trobo a faltar la ruta." },
-      { name: "Karl Marx", emoji: "🧔",
-        detail: "Filósofo · Tréveris · Plan Proletario", detail_ca: "Filòsof · Trèveris · Pla Proletari",
-        quote: "Escribí tres tomos sobre el capital y nunca imaginé que alguien lo blanquearía así. Y Bablo, por fin, controla sus propios medios de producción (de yogur). Ich empfehle es. (Alberto, eso significa 'lo recomiendo'. Sigue leyendo.)",
-        quote_ca: "Vaig escriure tres volums sobre el capital i mai no em vaig imaginar que algú el blanquejaria així. I en Bablo, per fi, controla els seus propis mitjans de producció (de iogurt). Ich empfehle es. (Alberto, això vol dir 'ho recomano'. Continua llegint.)" },
-      { name: "Ana Bohueles",
-        detail: "Cliente desde 2023", detail_ca: "Client des del 2023",
-        quote: "Alberto sacó el tema en la cena de navidad durante tres horas. Como soy una people pleaser, pedí cita solo para que parara.",
-        quote_ca: "Alberto no parava de parlar del tema durant tres hores a la nit de Nadal. Com soc una people pleaser, vaig concertar una cita només perquè deixés de fer-ho." },
-      { name: "Gus",
-        detail: "Plan Integral Ano Sano", detail_ca: "Pla Integral Anus Sa",
-        quote: "Fui a por un blanqueamiento y salí con doce yogures caseros. No hice preguntas.",
-        quote_ca: "Hi vaig anar per un blanqueig i en vaig sortir amb dotze iogurts casolans. No vaig fer preguntes." },
-      { name: "Irene",
-        detail: "Plan Supernova", detail_ca: "Pla Supernova",
-        quote: "Mi gato ahora me mira diferente. Creo que es respeto.",
-        quote_ca: "Ara el meu gos em mira diferent. Crec que és respecte." },
-      { name: "Honolalab",
-        detail: "Brillo Verificado™", detail_ca: "Brillantor Verificada™",
-        quote: "Mi aro de luz ya no sirve para nada. Lo he devuelto.",
-        quote_ca: "El meu anell de llum ja no serveix de res. L'he tornat." },
-      { name: "Chiara",
-        detail: "Casi Algo", detail_ca: "Casi Algo",
-        quote: "Desde que cogi el pack completo ya no tengo miedo a ponerme tangas de hilo. Me siento mas segura que nunca, por dentro y por fuera. Ademas el Dr. Bablo Herce me dio mucha confianza desde el primer momento. Sabe lo que hace con esos yogures y con esas caderas.",
-        quote_ca: "Des que em vaig sotmetre al tractament complet, ja no tinc por de portar tanga. Em sento més segura que mai, per dins i per fora. A més, el Dr. Bablo Herce em va fer sentir totalment a gust des del primer moment. Realment sap el que fa amb aquelles cuixes i aquelles malucs." },
-    ]
-  };
-</script>
-<!-- ========================================================= -->
+  <script>
+    const CONFIG = {
+      alberto: { name: "Dr. Alberto Olorera", photo: "albert.png" },
+      bablo: { name: "Dr. Bablo Herce", photo: "bablo.png" },
+      teamPhoto: "both.png",
+      promoEnd: "2026-12-31T23:59:59+01:00",   // la promo de Navidad desaparece sola después de esta fecha
+      clinicCity: "Barcelona & Pamplona",
+      // quote / detail = castellano · quote_ca / detail_ca = catalán (si falta, se usa el castellano)
+      testimonials: [
+        {
+          name: "Sam",
+          detail: "Amigo de Bablo · Plan Flora", detail_ca: "Amic d'en Bablo · Pla Flora",
+          quote: "Conozco a Bablo desde hace años. Siempre fui su proveedor de leche premium. Me alegra mucho que su negocio despegue.",
+          quote_ca: "Fa anys que conec en Bablo. Sempre he estat el seu proveïdor de llet premium. Estic molt content que el seu negoci estigui en auge."
+        },
+        {
+          name: "Karl Marx", emoji: "🧔",
+          detail: "Filósofo · Tréveris · Plan Proletario", detail_ca: "Filòsof · Trèveris · Pla Proletari",
+          quote: "Escribí tres tomos sobre el capital y nunca imaginé que alguien lo blanquearía así. Y Bablo, por fin, controla sus propios medios de producción (de yogur). Ich empfehle es. (Alberto, eso significa 'lo recomiendo'. Sigue leyendo.)",
+          quote_ca: "Vaig escriure tres volums sobre el capital i mai no em vaig imaginar que algú el blanquejaria així. I en Bablo, per fi, controla els seus propis mitjans de producció (de iogurt). Ich empfehle es. (Alberto, això vol dir 'ho recomano'. Continua llegint.)"
+        },
+        {
+          name: "Ana Bohueles",
+          detail: "Cliente desde 2023", detail_ca: "Client des del 2023",
+          quote: "Alberto sacó el tema en la cena de navidad durante tres horas. Como soy una people pleaser, pedí cita solo para que parara.",
+          quote_ca: "Alberto no parava de parlar del tema durant tres hores a la nit de Nadal. Com soc una people pleaser, vaig concertar una cita només perquè deixés de fer-ho."
+        },
+        {
+          name: "Gus",
+          detail: "Plan Integral Ano Sano", detail_ca: "Pla Integral Anus Sa",
+          quote: "Fui a por un blanqueamiento y salí con doce yogures caseros y una factura de 12.000€. No hice preguntas, espero que alguien lo pagara por mí.",
+          quote_ca: "Vaig anar a fer-me un tractament d'esblanquejament dental i en vaig sortir amb dotze iogurts casolans i una factura de 12.000 euros. No vaig fer cap pregunta; espero que algú la pagui per mi."
+        },
+        {
+          name: "Irene",
+          detail: "Plan Supernova", detail_ca: "Pla Supernova",
+          quote: "Mi gato ahora me mira diferente. Creo que es respeto.",
+          quote_ca: "Ara el meu gos em mira diferent. Crec que és respecte."
+        },
+        {
+          name: "Honolalab",
+          detail: "Brillo Verificado™", detail_ca: "Brillantor Verificada™",
+          quote: "Mi aro de luz ya no sirve para nada. Lo he devuelto.",
+          quote_ca: "El meu anell de llum ja no serveix de res. L'he tornat."
+        },
+        {
+          name: "Chiara",
+          detail: "Casi Algo", detail_ca: "Casi Algo",
+          quote: "Desde que cogi el pack completo ya no tengo miedo a ponerme tangas de hilo. Me siento mas segura que nunca, por dentro y por fuera. Ademas el Dr. Bablo Herce me dio mucha confianza desde el primer momento. Sabe lo que hace con esos yogures y con esas caderas.",
+          quote_ca: "Des que em vaig sotmetre al tractament complet, ja no tinc por de portar tanga. Em sento més segura que mai, per dins i per fora. A més, el Dr. Bablo Herce em va fer sentir totalment a gust des del primer moment. Realment sap el que fa amb aquelles cuixes i aquelles malucs."
+        },
+      ]
+    };
+  </script>
+  <!-- ========================================================= -->
 
-<div class="promo" id="promo" hidden>
-  <span class="promo-tag" data-i18n="promo_tag">🎄 Promoción de Navidad</span>
-  <span class="promo-text" data-i18n="promo_text">Si traes a un amigo, te regalamos una sesión de mantenimiento y un yogur <em>(esta vez con tupper incluido)</em>.</span>
-  <span class="promo-count" id="promoCount"></span>
-  <a class="promo-cta" href="#book" data-i18n="promo_cta">Reservar</a>
-  <button class="promo-close" id="promoClose" type="button" aria-label="Cerrar" data-i18n-attr="aria-label:promo_close">×</button>
-</div>
-
-<nav>
-  <div class="wrap">
-    <div class="logo">El Resplandor<span>.</span></div>
-    <ul>
-      <li><a href="#services" data-i18n="nav_services">Tratamientos</a></li>
-      <li><a href="#team" data-i18n="nav_team">Equipo</a></li>
-      <li><a href="#process" data-i18n="nav_method">El Método</a></li>
-      <li><a href="#reviews" data-i18n="nav_results">Resultados</a></li>
-      <li><a href="#faq">FAQ</a></li>
-    </ul>
-    <div class="nav-right">
-      <div class="lang" role="group" aria-label="Idioma">
-        <button type="button" data-lang="es">ES</button>
-        <button type="button" data-lang="ca">CA</button>
-      </div>
-      <a class="btn" href="#book" data-i18n="nav_book">Pide cita</a>
-    </div>
+  <div class="promo" id="promo" hidden>
+    <span class="promo-tag" data-i18n="promo_tag">🎄 Promoción de Navidad</span>
+    <span class="promo-text" data-i18n="promo_text">Si traes a un amigo, te regalamos una sesión de mantenimiento y un
+      yogur <em>(esta vez con tupper incluido)</em>.</span>
+    <span class="promo-count" id="promoCount"></span>
+    <a class="promo-cta" href="#book" data-i18n="promo_cta">Reservar</a>
+    <button class="promo-close" id="promoClose" type="button" aria-label="Cerrar"
+      data-i18n-attr="aria-label:promo_close">×</button>
   </div>
-</nav>
 
-<header class="hero">
-  <div class="wrap">
-    <div>
-      <div class="eyebrow" data-i18n="hero_eyebrow">Blanqueamiento Anal y Nutrición<br /><span data-city></span></div>
-      <h1 data-i18n="hero_title">Soluciones integrales<br /><em>para tu ano.</em></h1>
-      <p class="lead" data-i18n="hero_lead">Por fuera, brillante. Por dentro, fermentado. <b data-alberto></b> se encarga del exterior; <b data-bablo></b>, del interior. Juntos suman cero títulos de medicina y una cantidad preocupante de entusiasmo.</p>
-      <div class="ctas">
-        <a class="btn" href="#services" data-i18n="hero_cta1">Ver tratamientos</a>
-        <a class="btn ghost" href="#reviews" data-i18n="hero_cta2">Ver opiniones</a>
+  <nav>
+    <div class="wrap">
+      <div class="logo">El Resplandor<span>.</span></div>
+      <ul>
+        <li><a href="#services" data-i18n="nav_services">Tratamientos</a></li>
+        <li><a href="#team" data-i18n="nav_team">Equipo</a></li>
+        <li><a href="#process" data-i18n="nav_method">El Método</a></li>
+        <li><a href="#reviews" data-i18n="nav_results">Resultados</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="lang" role="group" aria-label="Idioma">
+          <button type="button" data-lang="es">ES</button>
+          <button type="button" data-lang="ca">CA</button>
+        </div>
+        <a class="btn" href="#book" data-i18n="nav_book">Pide cita</a>
       </div>
     </div>
-    <div class="duo">
-      <img id="teamPhoto" alt="" />
-      <div class="badge">
-        <div><strong data-bablo></strong>Interior · Flora</div>
-        <div data-i18n="badge_alberto"><strong data-alberto></strong>Exterior · Brillo</div>
-      </div>
-    </div>
-  </div>
-</header>
+  </nav>
 
-<div class="creds">
-  <div class="wrap">
-    <div data-i18n="cred_1"><strong>0</strong>Títulos de medicina (entre los dos)</div>
-    <div data-i18n="cred_2"><strong>40</strong>Yogures caseros por semana</div>
-    <div data-i18n="cred_3"><strong>+4.000</strong>Horas investigando en YouTube</div>
-    <div data-i18n="cred_4"><strong>∞</strong>Fortasecs (antes de los yogures)</div>
-  </div>
-</div>
-
-<section id="services">
-  <div class="wrap">
-    <div class="eyebrow" data-i18n="nav_services">Tratamientos</div>
-    <h2 class="section-title" data-i18n="svc_title">Un enfoque 360°. Bueno, más bien 180°.</h2>
-    <p class="section-sub" data-i18n="svc_sub">Cuidamos tu ano por fuera y por dentro, con un nivel de dedicación que, sinceramente, preocupa a nuestros seres queridos.</p>
-
-    <div class="group">
-      <div class="group-head"><span class="pill">Exterior</span><h3 data-i18n="grp_ext">Blanqueamiento</h3><span data-i18n="grp_ext_with">con <span data-alberto></span></span></div>
-      <div class="grid">
-        <div class="card">
-          <div class="icon">🌒</div>
-          <h3 data-i18n="t1_name">Luna Creciente</h3>
-          <div class="shade" data-i18n="t1_shade">Tono: Leche de avena suave</div>
-          <p data-i18n="t1_desc">Nuestro aclarado de iniciación. Sutil. Elegante. Nadie lo notará, que es justo el problema que él intenta resolver.</p>
-          <div class="price">€49.99<small data-i18n="t1_note">por nalga</small></div>
-        </div>
-        <div class="card">
-          <div class="icon">🐚</div>
-          <h3 data-i18n="t2_name">Nácar Imperial</h3>
-          <div class="shade" data-i18n="t2_shade">Tono: Lujo Marbellí</div>
-          <p data-i18n="t2_desc">Un acabado iridiscente inspirado en el mar. Incluye una consulta gratuita en la que escucharas el mar a través de tu tercer ojo.</p>
-          <div class="price">€149<small data-i18n="t2_note">o 3 cómodos plazos de tu dignidad</small></div>
-        </div>
-        <div class="card featured">
-          <div class="icon">✨</div>
-          <h3 data-i18n="t3_name">Porcelana Prestige</h3>
-          <div class="shade" data-i18n="t3_shade">★ El más pedido · Tono: Azulejo de baño</div>
-          <p data-i18n="t3_desc">Nuestro tratamiento estrella. Más brillante que tu futuro. Más brillante que el futuro de tu ex. Incluye gafas de sol para tu pareja.</p>
-          <div class="price">€399<small data-i18n="t3_note">gafas no reembolsables</small></div>
-        </div>
-        <div class="card">
-          <div class="icon">🌟</div>
-          <h3>La Supernova</h3>
-          <div class="shade" data-i18n="t4_shade">Tono: Visible desde el espacio</div>
-          <p data-i18n="t4_desc">Luminosidad máxima. La NASA nos ha pedido formalmente que paremos. No hemos parado. No disponible cerca de aeropuertos.</p>
-          <div class="price" data-i18n="t4_price">Precio a consultar<small>(si preguntas, no parará de hablar)</small></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="group flora">
-      <div class="group-head"><span class="pill sage">Interior</span><h3 data-i18n="grp_int">Nutrición y Flora Intestinal</h3><span data-i18n="grp_int_with">con <span data-bablo></span></span></div>
-      <div class="grid">
-        <div class="card">
-          <div class="icon">💊</div>
-          <h3 class="gone" data-i18n="n1_name">Protocolo Fortasec</h3>
-          <div class="shade" data-i18n="n1_shade">Descatalogado · Método clásico</div>
-          <p data-i18n="n1_desc">El tratamiento original del doctor, que lo consumió en cantidades que la farmacia de su barrio todavía recuerda con cariño. Retirado tras el descubrimiento del yogur.</p>
-          <div class="price" data-i18n="n1_price">Ya no disponible<small>la farmacia le echa de menos</small></div>
-        </div>
-        <div class="card">
-          <div class="icon">🥛</div>
-          <h3 data-i18n="n2_name">Yogur Batch Cooking</h3>
-          <div class="shade" data-i18n="n2_shade">Tono: Blanco natural, sin azúcar</div>
-          <p data-i18n="n2_desc">40 yogures caseros cada domingo. Tu nevera ya no tendrá sitio para otra cosa. El doctor asegura que ahora está "mucho mejor". Sus amigos no han podido verificarlo, ni quieren.</p>
-          <div class="price">€3,50<small data-i18n="n2_note">por yogur · tupper no incluido</small></div>
-        </div>
-        <div class="card">
-          <div class="icon">🗺️</div>
-          <h3 data-i18n="n3_name">Ruta de Baños</h3>
-          <div class="shade" data-i18n="n3_shade">Para pacientes en transición</div>
-          <p data-i18n="n3_desc">¿Aún no te has pasado al yogur? Un mapa de todos los baños públicos de Barcelona y Pamplona, elaborado con años de trabajo de campo.</p>
-          <div class="price" data-i18n="n3_price">Gratis<small>es su legado</small></div>
-        </div>
-        <div class="card featured">
-          <div class="icon">☯️</div>
-          <h3 data-i18n="n4_name">Plan Integral Ano Sano</h3>
-          <div class="shade" data-i18n="n4_shade">★ Combo · Por fuera y por dentro</div>
-          <p data-i18n="n4_desc">Porcelana Prestige por fuera, doce yogures por dentro. El único tratamiento que te deja brillante <em>y</em> estable. Armonía total.</p>
-          <div class="price">€499<small data-i18n="n4_note">incluye cucharilla</small></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="team" class="team">
-  <div class="wrap">
-    <div class="eyebrow" data-i18n="team_eyebrow">El Equipo</div>
-    <h2 class="section-title" data-i18n="team_title">Dos especialistas. Un solo ano.</h2>
-    <div class="team-grid">
-      <div class="doc">
-        <img id="albertoPhoto" alt="" />
-        <div>
-          <h3 data-alberto></h3>
-          <div class="role" data-i18n="alberto_role">Director de Brillo · Exterior</div>
-          <p data-i18n="alberto_bio">Lleva años hablando de un único tema. En cenas, en bodas, en tanatorios. Está aprendiendo alemán leyendo <em>Das Kapital</em> en versión original: va por la página 4.</p>
-        </div>
-      </div>
-      <div class="doc sage">
-        <img id="babloPhoto" alt="" />
-        <div>
-          <h3 data-bablo></h3>
-          <div class="role">Director de Flora Intestinal · Interior</div>
-          <p data-i18n="bablo_bio">Ex-consumidor profesional de Fortasec. Hoy cocina yogures en tandas industriales cada domingo y afirma estar "mucho mejor". Habla de ello con el mismo volumen que antes.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="process" class="process">
-  <div class="wrap">
-    <div class="eyebrow" data-i18n="method_eyebrow">El Método Resplandor™</div>
-    <h2 class="section-title" data-i18n="method_title">Cuatro pasos hacia la armonía integral</h2>
-    <div class="steps">
-      <div class="step"><h3>Consulta</h3><p data-i18n="s1_desc">Una charla de 90 minutos sobre tus objetivos. 85 de ellos son sobre los suyos.</p></div>
-      <div class="step"><h3 data-i18n="s2_name">Evaluación</h3><p data-i18n="s2_desc">Alberto examina el exterior con un largo y pensativo "mmm". Bablo pregunta por el interior. No quieres saber cómo.</p></div>
-      <div class="step"><h3 data-i18n="s3_name">Tratamiento</h3><p data-i18n="s3_desc">Por fuera, fórmula secreta. Por dentro, yogur casero. Posiblemente ambos sean solo entusiasmo.</p></div>
-      <div class="step"><h3 data-i18n="s4_name">Equilibrio</h3><p data-i18n="s4_desc">Sal brillante por fuera y estable por dentro. Técnicamente la misma persona. Espiritualmente, otra.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="reviews">
-  <div class="wrap">
-    <div class="eyebrow" data-i18n="rev_eyebrow">Gente real. Resultados reales.*</div>
-    <div class="carousel-head">
+  <header class="hero">
+    <div class="wrap">
       <div>
-        <h2 class="section-title" data-i18n="rev_title">No te fíes solo de su palabra</h2>
-        <p class="section-sub" data-i18n="rev_sub">Te la van a dar igualmente. Varias veces. Esto es lo que dicen nuestros clientes.</p>
+        <div class="eyebrow" data-i18n="hero_eyebrow">Blanqueamiento Anal y Nutrición<br /><span data-city></span></div>
+        <h1 data-i18n="hero_title">Soluciones integrales<br /><em>para tu ano.</em></h1>
+        <p class="lead" data-i18n="hero_lead">Por fuera, brillante. Por dentro, fermentado. <b data-alberto></b> se
+          encarga del exterior; <b data-bablo></b>, del interior. Juntos suman cero títulos de medicina y una cantidad
+          preocupante de entusiasmo.</p>
+        <div class="ctas">
+          <a class="btn" href="#services" data-i18n="hero_cta1">Ver tratamientos</a>
+          <a class="btn ghost" href="#reviews" data-i18n="hero_cta2">Ver opiniones</a>
+        </div>
       </div>
-      <div class="arrows">
-        <button class="arrow" id="prev" aria-label="Anterior" data-i18n-attr="aria-label:prev">←</button>
-        <button class="arrow" id="next" aria-label="Siguiente" data-i18n-attr="aria-label:next">→</button>
+      <div class="duo">
+        <img id="teamPhoto" alt="" />
+        <div class="badge">
+          <div><strong data-bablo></strong>Interior · Flora</div>
+          <div data-i18n="badge_alberto"><strong data-alberto></strong>Exterior · Brillo</div>
+        </div>
       </div>
     </div>
-    <div class="testimonials" id="testimonials"></div>
-    <div class="dots" id="dots"></div>
-    <p class="tiny" style="margin-top:16px" data-i18n="rev_note">*Gente: real (salvo Karl Marx). Resultados: no.</p>
-  </div>
-</section>
+  </header>
 
-<section id="faq">
-  <div class="wrap">
-    <div class="eyebrow">FAQ</div>
-    <h2 class="section-title" data-i18n="faq_title">Preguntas frecuentes</h2>
-    <div class="faq">
-      <details><summary data-i18n="faq1_q">¿Son médicos de verdad?</summary><p data-i18n="faq1_a">Han visto muchos vídeos y tienen bata. Legalmente, no.</p></details>
-      <details><summary data-i18n="faq2_q">¿Duele?</summary><p data-i18n="faq2_a">Solo a tu reputación.</p></details>
-      <details><summary data-i18n="faq3_q">¿Los yogures son caseros?</summary><p data-i18n="faq3_a">Bablo los hace en tandas de 40 cada domingo. En su nevera ya no cabe otra cosa. En su vida tampoco.</p></details>
-      <details><summary data-i18n="faq4_q">¿Y el Fortasec?</summary><p data-i18n="faq4_a">Bablo lo ha dejado. La farmacia de su barrio ha tenido que revisar sus previsiones de ventas para el año que viene.</p></details>
-      <details><summary data-i18n="faq5_q">¿Alberto habla alemán?</summary><p data-i18n="faq5_a">Se compró <em>Das Kapital</em> en alemán para aprender. Va por la página 4. Karl Marx le ha dejado una reseña.</p></details>
-      <details><summary data-i18n="faq6_q">¿Por qué son así?</summary><p data-i18n="faq6_a">La ciencia todavía lo está estudiando. La financiación es limitada.</p></details>
+  <div class="creds">
+    <div class="wrap">
+      <div data-i18n="cred_1"><strong>0</strong>Títulos de medicina (entre los dos)</div>
+      <div data-i18n="cred_2"><strong>40</strong>Yogures caseros por semana</div>
+      <div data-i18n="cred_3"><strong>+4.000</strong>Horas investigando en YouTube</div>
+      <div data-i18n="cred_4"><strong>∞</strong>Fortasecs (antes de los yogures)</div>
     </div>
   </div>
-</section>
 
-<section id="book" class="book">
-  <div class="wrap">
-    <div class="eyebrow" data-i18n="book_eyebrow">Citas</div>
-    <h2 class="section-title" data-i18n="book_title">¿Listo para brillar (y estabilizarte)?</h2>
-    <p class="section-sub" data-i18n="book_sub">Plazas limitadas. Uno está ocupado sacando el tema en eventos sociales y el otro, removiendo yogur.</p>
-    <form id="bookForm">
-      <input type="text" placeholder="Tu nombre" data-i18n-attr="placeholder:book_name" required />
-      <select required>
-        <option value="" data-i18n="book_choose">Elige tratamiento</option>
-        <optgroup label="Exterior · Blanqueamiento" data-i18n-attr="label:opt_ext">
-          <option data-i18n="t1_name">Luna Creciente</option>
-          <option data-i18n="t2_name">Nácar Imperial</option>
-          <option data-i18n="t3_name">Porcelana Prestige</option>
-          <option>La Supernova</option>
-        </optgroup>
-        <optgroup label="Interior · Nutrición" data-i18n-attr="label:opt_int">
-          <option data-i18n="n2_name">Yogur Batch Cooking</option>
-          <option data-i18n="n3_name">Ruta de Baños</option>
-          <option data-i18n="n4_name">Plan Integral Ano Sano</option>
-        </optgroup>
-      </select>
-      <button class="btn" type="submit">Reservar</button>
-    </form>
-    <div id="toast"></div>
+  <section id="services">
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="nav_services">Tratamientos</div>
+      <h2 class="section-title" data-i18n="svc_title">Un enfoque 360°. Bueno, más bien 180°.</h2>
+      <p class="section-sub" data-i18n="svc_sub">Cuidamos tu ano por fuera y por dentro, con un nivel de dedicación que,
+        sinceramente, preocupa a nuestros seres queridos.</p>
+
+      <div class="group">
+        <div class="group-head"><span class="pill">Exterior</span>
+          <h3 data-i18n="grp_ext">Blanqueamiento</h3><span data-i18n="grp_ext_with">con <span
+              data-alberto></span></span>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <div class="icon">🌒</div>
+            <h3 data-i18n="t1_name">Luna Creciente</h3>
+            <div class="shade" data-i18n="t1_shade">Tono: Leche de avena suave</div>
+            <p data-i18n="t1_desc">Nuestro aclarado de iniciación. Sutil. Elegante. Nadie lo notará, que es justo el
+              problema que él intenta resolver.</p>
+            <div class="price">€49.99<small data-i18n="t1_note">por nalga</small></div>
+          </div>
+          <div class="card">
+            <div class="icon">🐚</div>
+            <h3 data-i18n="t2_name">Nácar Imperial</h3>
+            <div class="shade" data-i18n="t2_shade">Tono: Lujo Marbellí</div>
+            <p data-i18n="t2_desc">Un acabado iridiscente inspirado en el mar. Incluye una consulta gratuita en la que
+              escucharas el mar a través de tu tercer ojo.</p>
+            <div class="price">€149<small data-i18n="t2_note">o 3 cómodos plazos de tu dignidad</small></div>
+          </div>
+          <div class="card featured">
+            <div class="icon">✨</div>
+            <h3 data-i18n="t3_name">Porcelana Prestige</h3>
+            <div class="shade" data-i18n="t3_shade">★ El más pedido · Tono: Azulejo de baño</div>
+            <p data-i18n="t3_desc">Nuestro tratamiento estrella. Más brillante que tu futuro. Más brillante que el
+              futuro de tu ex. Incluye gafas de sol para tu pareja.</p>
+            <div class="price">€399<small data-i18n="t3_note">gafas no reembolsables</small></div>
+          </div>
+          <div class="card">
+            <div class="icon">🌟</div>
+            <h3>La Supernova</h3>
+            <div class="shade" data-i18n="t4_shade">Tono: Visible desde el espacio</div>
+            <p data-i18n="t4_desc">Luminosidad máxima. La NASA nos ha pedido formalmente que paremos. No hemos parado.
+              No disponible cerca de aeropuertos.</p>
+            <div class="price" data-i18n="t4_price">Precio a consultar<small>(si preguntas, no parará de hablar)</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="group flora">
+        <div class="group-head"><span class="pill sage">Interior</span>
+          <h3 data-i18n="grp_int">Nutrición y Flora Intestinal</h3><span data-i18n="grp_int_with">con <span
+              data-bablo></span></span>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <div class="icon">💊</div>
+            <h3 class="gone" data-i18n="n1_name">Protocolo Fortasec</h3>
+            <div class="shade" data-i18n="n1_shade">Descatalogado · Método clásico</div>
+            <p data-i18n="n1_desc">El tratamiento original del doctor, que lo consumió en cantidades que la farmacia de
+              su barrio todavía recuerda con cariño. Retirado tras el descubrimiento del yogur.</p>
+            <div class="price" data-i18n="n1_price">Ya no disponible<small>la farmacia le echa de menos</small></div>
+          </div>
+          <div class="card">
+            <div class="icon">🥛</div>
+            <h3 data-i18n="n2_name">Yogur Batch Cooking</h3>
+            <div class="shade" data-i18n="n2_shade">Tono: Blanco natural, sin azúcar</div>
+            <p data-i18n="n2_desc">40 yogures caseros cada domingo. Tu nevera ya no tendrá sitio para otra cosa. El
+              doctor asegura que ahora está "mucho mejor". Sus amigos no han podido verificarlo, ni quieren.</p>
+            <div class="price">€3,50<small data-i18n="n2_note">por yogur · tupper no incluido</small></div>
+          </div>
+          <div class="card">
+            <div class="icon">🗺️</div>
+            <h3 data-i18n="n3_name">Ruta de Baños</h3>
+            <div class="shade" data-i18n="n3_shade">Para pacientes en transición</div>
+            <p data-i18n="n3_desc">¿Aún no te has pasado al yogur? Un mapa de todos los baños públicos de Barcelona y
+              Pamplona, elaborado con años de trabajo de campo.</p>
+            <div class="price" data-i18n="n3_price">Gratis<small>es su legado</small></div>
+          </div>
+          <div class="card featured">
+            <div class="icon">☯️</div>
+            <h3 data-i18n="n4_name">Plan Integral Ano Sano</h3>
+            <div class="shade" data-i18n="n4_shade">★ Combo · Por fuera y por dentro</div>
+            <p data-i18n="n4_desc">Porcelana Prestige por fuera, doce yogures por dentro. El único tratamiento que te
+              deja brillante <em>y</em> estable. Armonía total.</p>
+            <div class="price">€499<small data-i18n="n4_note">incluye cucharilla</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="team" class="team">
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="team_eyebrow">El Equipo</div>
+      <h2 class="section-title" data-i18n="team_title">Dos especialistas. Un solo ano.</h2>
+      <div class="team-grid">
+        <div class="doc">
+          <img id="albertoPhoto" alt="" />
+          <div>
+            <h3 data-alberto></h3>
+            <div class="role" data-i18n="alberto_role">Director de Brillo · Exterior</div>
+            <p data-i18n="alberto_bio">Lleva años hablando de un único tema. En cenas, en bodas, en tanatorios. Está
+              aprendiendo alemán leyendo <em>Das Kapital</em> en versión original: va por la página 4.</p>
+          </div>
+        </div>
+        <div class="doc sage">
+          <img id="babloPhoto" alt="" />
+          <div>
+            <h3 data-bablo></h3>
+            <div class="role">Director de Flora Intestinal · Interior</div>
+            <p data-i18n="bablo_bio">Ex-consumidor profesional de Fortasec. Hoy cocina yogures en tandas industriales
+              cada domingo y afirma estar "mucho mejor". Habla de ello con el mismo volumen que antes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="process">
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="method_eyebrow">El Método Resplandor™</div>
+      <h2 class="section-title" data-i18n="method_title">Cuatro pasos hacia la armonía integral</h2>
+      <div class="steps">
+        <div class="step">
+          <h3>Consulta</h3>
+          <p data-i18n="s1_desc">Una charla de 90 minutos sobre tus objetivos. 85 de ellos son sobre los suyos.</p>
+        </div>
+        <div class="step">
+          <h3 data-i18n="s2_name">Evaluación</h3>
+          <p data-i18n="s2_desc">Alberto examina el exterior con un largo y pensativo "mmm". Bablo pregunta por el
+            interior. No quieres saber cómo.</p>
+        </div>
+        <div class="step">
+          <h3 data-i18n="s3_name">Tratamiento</h3>
+          <p data-i18n="s3_desc">Por fuera, fórmula secreta. Por dentro, yogur casero. Posiblemente ambos sean solo
+            entusiasmo.</p>
+        </div>
+        <div class="step">
+          <h3 data-i18n="s4_name">Equilibrio</h3>
+          <p data-i18n="s4_desc">Sal brillante por fuera y estable por dentro. Técnicamente la misma persona.
+            Espiritualmente, otra.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="rev_eyebrow">Gente real. Resultados reales.*</div>
+      <div class="carousel-head">
+        <div>
+          <h2 class="section-title" data-i18n="rev_title">No te fíes solo de su palabra</h2>
+          <p class="section-sub" data-i18n="rev_sub">Te la van a dar igualmente. Varias veces. Esto es lo que dicen
+            nuestros clientes.</p>
+        </div>
+        <div class="arrows">
+          <button class="arrow" id="prev" aria-label="Anterior" data-i18n-attr="aria-label:prev">←</button>
+          <button class="arrow" id="next" aria-label="Siguiente" data-i18n-attr="aria-label:next">→</button>
+        </div>
+      </div>
+      <div class="testimonials" id="testimonials"></div>
+      <div class="dots" id="dots"></div>
+      <p class="tiny" style="margin-top:16px" data-i18n="rev_note">*Gente: real (salvo Karl Marx). Resultados: no.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="eyebrow">FAQ</div>
+      <h2 class="section-title" data-i18n="faq_title">Preguntas frecuentes</h2>
+      <div class="faq">
+        <details>
+          <summary data-i18n="faq1_q">¿Son médicos de verdad?</summary>
+          <p data-i18n="faq1_a">Han visto muchos vídeos y tienen bata. Legalmente, no.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq2_q">¿Duele?</summary>
+          <p data-i18n="faq2_a">Solo a tu reputación.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq3_q">¿Los yogures son caseros?</summary>
+          <p data-i18n="faq3_a">Bablo los hace en tandas de 40 cada domingo. En su nevera ya no cabe otra cosa. En su
+            vida tampoco.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq4_q">¿Y el Fortasec?</summary>
+          <p data-i18n="faq4_a">Bablo lo ha dejado. La farmacia de su barrio ha tenido que revisar sus previsiones de
+            ventas para el año que viene.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq5_q">¿Alberto habla alemán?</summary>
+          <p data-i18n="faq5_a">Se compró <em>Das Kapital</em> en alemán para aprender. Va por la página 4. Karl Marx le
+            ha dejado una reseña.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq6_q">¿Por qué son así?</summary>
+          <p data-i18n="faq6_a">La ciencia todavía lo está estudiando. La financiación es limitada.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" class="book">
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="book_eyebrow">Citas</div>
+      <h2 class="section-title" data-i18n="book_title">¿Listo para brillar (y estabilizarte)?</h2>
+      <p class="section-sub" data-i18n="book_sub">Plazas limitadas. Uno está ocupado sacando el tema en eventos sociales
+        y el otro, removiendo yogur.</p>
+      <form id="bookForm">
+        <input type="text" placeholder="Tu nombre" data-i18n-attr="placeholder:book_name" required />
+        <select required>
+          <option value="" data-i18n="book_choose">Elige tratamiento</option>
+          <optgroup label="Exterior · Blanqueamiento" data-i18n-attr="label:opt_ext">
+            <option data-i18n="t1_name">Luna Creciente</option>
+            <option data-i18n="t2_name">Nácar Imperial</option>
+            <option data-i18n="t3_name">Porcelana Prestige</option>
+            <option>La Supernova</option>
+          </optgroup>
+          <optgroup label="Interior · Nutrición" data-i18n-attr="label:opt_int">
+            <option data-i18n="n2_name">Yogur Batch Cooking</option>
+            <option data-i18n="n3_name">Ruta de Baños</option>
+            <option data-i18n="n4_name">Plan Integral Ano Sano</option>
+          </optgroup>
+        </select>
+        <button class="btn" type="submit">Reservar</button>
+      </form>
+      <div id="toast"></div>
+    </div>
+  </section>
+
+  <div class="nl" id="nl" hidden role="dialog" aria-modal="true" aria-labelledby="nlTitle">
+    <div class="nl-box">
+      <button class="nl-x" id="nlX" type="button" aria-label="Cerrar" data-i18n-attr="aria-label:promo_close">×</button>
+      <div id="nlStart">
+        <div class="nl-eye">👁️</div>
+        <div class="eyebrow" data-i18n="nl_eyebrow">Newsletter semanal</div>
+        <h3 id="nlTitle">El ojo que todo lo ve</h3>
+        <p data-i18n="nl_text">Suscríbete y recibe cada semana consejos de nuestros especialistas para mantener tu
+          <em>nudo de globo</em> tan sano y lustroso como siempre.</p>
+        <ul class="nl-list">
+          <li data-i18n="nl_li1">Rutinas de brillo de Alberto</li>
+          <li data-i18n="nl_li2">La receta de yogur de la semana, por Bablo</li>
+          <li data-i18n="nl_li3">Cero spam. Bueno, poco.</li>
+        </ul>
+        <form class="nl-form" id="nlForm">
+          <input type="email" required placeholder="tu@email.com" data-i18n-attr="placeholder:nl_ph" />
+          <button class="btn" type="submit" data-i18n="nl_btn">Suscribirme</button>
+        </form>
+        <p class="nl-fine" data-i18n="nl_fine">Nunca compartiremos tu email. Sobre todo porque no lo guardamos.</p>
+        <button class="nl-no" id="nlNo" type="button" data-i18n="nl_no">No, gracias. Prefiero un ano opaco.</button>
+      </div>
+      <div class="nl-done" id="nlDone" hidden>
+        <div class="nl-eye">👁️</div>
+        <h3 data-i18n="nl_done_title">¡Hecho! El ojo ya te está mirando.</h3>
+        <p data-i18n="nl_done_text">Es broma: tu email no se ha guardado ni enviado a ningún sitio. Pero el ojo te mira
+          igual.</p>
+      </div>
+    </div>
   </div>
-</section>
 
-<footer>
-  <div>© <span id="year"></span> Clínica El Resplandor · <span data-alberto></span> &amp; <span data-bablo></span> · <span data-city></span></div>
-  <div class="parody" data-i18n="footer_parody">Esta web es una parodia hecha por amigos en broma. No es una clínica real, no son médicos reales y no ofrece servicios reales. Por favor, no intentes nada de esto. Fortasec es una marca de su respectivo titular y no tiene ninguna relación con esta web. Karl Marx no ha dejado ninguna reseña (que sepamos).</div>
-</footer>
+  <footer>
+    <div>© <span id="year"></span> Clínica El Resplandor · <span data-alberto></span> &amp; <span data-bablo></span> ·
+      <span data-city></span></div>
+    <div class="parody" data-i18n="footer_parody">Esta web es una parodia hecha por amigos en broma. No es una clínica
+      real, no son médicos reales y no ofrece servicios reales. Por favor, no intentes nada de esto. Fortasec es una
+      marca de su respectivo titular y no tiene ninguna relación con esta web. Karl Marx no ha dejado ninguna reseña
+      (que sepamos).</div>
+  </footer>
 
-<script>
-  // Guarda el texto original (castellano) antes de rellenar nombres
-  const ES = { title: document.title };
-  document.querySelectorAll('[data-i18n]').forEach(el => { if (!(el.dataset.i18n in ES)) ES[el.dataset.i18n] = el.innerHTML; });
-  document.querySelectorAll('[data-i18n-attr]').forEach(el => { const [a, k] = el.dataset.i18nAttr.split(':'); ES[k] = el.getAttribute(a); });
+  <script>
+    // Guarda el texto original (castellano) antes de rellenar nombres
+    const ES = { title: document.title };
+    document.querySelectorAll('[data-i18n]').forEach(el => { if (!(el.dataset.i18n in ES)) ES[el.dataset.i18n] = el.innerHTML; });
+    document.querySelectorAll('[data-i18n-attr]').forEach(el => { const [a, k] = el.dataset.i18nAttr.split(':'); ES[k] = el.getAttribute(a); });
 
-  const fill = (sel, val) => document.querySelectorAll(sel).forEach(el => el.textContent = val);
-  fill('[data-alberto]', CONFIG.alberto.name);
-  fill('[data-bablo]', CONFIG.bablo.name);
-  fill('[data-city]', CONFIG.clinicCity);
-  document.getElementById('year').textContent = new Date().getFullYear();
+    const fill = (sel, val) => document.querySelectorAll(sel).forEach(el => el.textContent = val);
+    fill('[data-alberto]', CONFIG.alberto.name);
+    fill('[data-bablo]', CONFIG.bablo.name);
+    fill('[data-city]', CONFIG.clinicCity);
+    document.getElementById('year').textContent = new Date().getFullYear();
 
-  const setImg = (id, src, alt) => { const img = document.getElementById(id); img.src = src; img.alt = alt; };
-  setImg('teamPhoto', CONFIG.teamPhoto, CONFIG.bablo.name + ' & ' + CONFIG.alberto.name);
-  setImg('albertoPhoto', CONFIG.alberto.photo, CONFIG.alberto.name);
-  setImg('babloPhoto', CONFIG.bablo.photo, CONFIG.bablo.name);
+    const setImg = (id, src, alt) => { const img = document.getElementById(id); img.src = src; img.alt = alt; };
+    setImg('teamPhoto', CONFIG.teamPhoto, CONFIG.bablo.name + ' & ' + CONFIG.alberto.name);
+    setImg('albertoPhoto', CONFIG.alberto.photo, CONFIG.alberto.name);
+    setImg('babloPhoto', CONFIG.bablo.photo, CONFIG.bablo.name);
 
-  const box = document.getElementById('testimonials');
-  CONFIG.testimonials.forEach(t => {
-    const el = document.createElement('div');
-    el.className = 'quote';
-    const initials = t.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
-    el.innerHTML = '<div class="stars">★★★★★</div><blockquote></blockquote><div class="who"><div class="avatar"></div><div><strong></strong><span></span></div></div>';
-    el.querySelector('.avatar').textContent = t.emoji || initials;
-    el.querySelector('strong').textContent = t.name;
-    box.appendChild(el);
-  });
-
-  // Carrusel infinito centrado
-  const cards = [...box.children];
-  const n = cards.length;
-  const prev = document.getElementById('prev'), next = document.getElementById('next'), dotsBox = document.getElementById('dots');
-  let active = 0;
-  cards.forEach((_, i) => {
-    const d = document.createElement('button');
-    d.className = 'dot';
-    d.onclick = () => go(i);
-    dotsBox.appendChild(d);
-  });
-  function render() {
-    const w = cards[0].offsetWidth + 24;
-    cards.forEach((c, i) => {
-      let d = ((i - active) % n + n) % n;
-      if (d > n / 2) d -= n;
-      const abs = Math.abs(d);
-      c.style.transform = 'translateX(' + (d * w) + 'px) scale(' + (d === 0 ? 1 : 0.88) + ')';
-      c.style.zIndex = 10 - abs;
-      c.classList.toggle('center', d === 0);
-      c.classList.toggle('side', abs === 1);
-      c.classList.toggle('hidden', abs > 1);
+    const box = document.getElementById('testimonials');
+    CONFIG.testimonials.forEach(t => {
+      const el = document.createElement('div');
+      el.className = 'quote';
+      const initials = t.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+      el.innerHTML = '<div class="stars">★★★★★</div><blockquote></blockquote><div class="who"><div class="avatar"></div><div><strong></strong><span></span></div></div>';
+      el.querySelector('.avatar').textContent = t.emoji || initials;
+      el.querySelector('strong').textContent = t.name;
+      box.appendChild(el);
     });
-    [...dotsBox.children].forEach((dot, j) => dot.classList.toggle('active', j === active));
-  }
-  function go(k) { active = ((k % n) + n) % n; render(); }
-  cards.forEach((c, i) => c.addEventListener('click', () => { if (i !== active) go(i); }));
-  prev.onclick = () => go(active - 1);
-  next.onclick = () => go(active + 1);
-  window.addEventListener('resize', render);
-  let startX = null;
-  box.addEventListener('pointerdown', e => startX = e.clientX);
-  box.addEventListener('pointerup', e => {
-    if (startX === null) return;
-    const dx = e.clientX - startX; startX = null;
-    if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1));
-  });
-  render();
 
-  // Avance automático cada 6 s (se pausa al pasar el ratón)
-  let paused = false;
-  box.addEventListener('mouseenter', () => paused = true);
-  box.addEventListener('mouseleave', () => paused = false);
-  setInterval(() => { if (!paused) go(active + 1); }, 6000);
+    // Carrusel infinito centrado
+    const cards = [...box.children];
+    const n = cards.length;
+    const prev = document.getElementById('prev'), next = document.getElementById('next'), dotsBox = document.getElementById('dots');
+    let active = 0;
+    cards.forEach((_, i) => {
+      const d = document.createElement('button');
+      d.className = 'dot';
+      d.onclick = () => go(i);
+      dotsBox.appendChild(d);
+    });
+    function render() {
+      const w = cards[0].offsetWidth + 24;
+      cards.forEach((c, i) => {
+        let d = ((i - active) % n + n) % n;
+        if (d > n / 2) d -= n;
+        const abs = Math.abs(d);
+        c.style.transform = 'translateX(' + (d * w) + 'px) scale(' + (d === 0 ? 1 : 0.88) + ')';
+        c.style.zIndex = 10 - abs;
+        c.classList.toggle('center', d === 0);
+        c.classList.toggle('side', abs === 1);
+        c.classList.toggle('hidden', abs > 1);
+      });
+      [...dotsBox.children].forEach((dot, j) => dot.classList.toggle('active', j === active));
+    }
+    function go(k) { active = ((k % n) + n) % n; render(); }
+    cards.forEach((c, i) => c.addEventListener('click', () => { if (i !== active) go(i); }));
+    prev.onclick = () => go(active - 1);
+    next.onclick = () => go(active + 1);
+    window.addEventListener('resize', render);
+    let startX = null;
+    box.addEventListener('pointerdown', e => startX = e.clientX);
+    box.addEventListener('pointerup', e => {
+      if (startX === null) return;
+      const dx = e.clientX - startX; startX = null;
+      if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1));
+    });
+    render();
 
-  // ===== Idiomas (castellano / catalán) =====
-  const CA = {
+    // Avance automático cada 6 s (se pausa al pasar el ratón)
+    let paused = false;
+    box.addEventListener('mouseenter', () => paused = true);
+    box.addEventListener('mouseleave', () => paused = false);
+    setInterval(() => { if (!paused) go(active + 1); }, 6000);
+
+    // ===== Idiomas (castellano / catalán) =====
+    const CA = {
+      "nl_eyebrow": "Butlletí setmanal",
+      "nl_text": "Subscriu-te i rep cada setmana consells dels nostres especialistes per mantenir el teu <em>nus de globus</em> tan sa i lluent com sempre.",
+      "nl_li1": "Rutines de brillantor de l'Alberto",
+      "nl_li2": "La recepta de iogurt de la setmana, per en Bablo",
+      "nl_li3": "Zero spam. Bé, poc.",
+      "nl_ph": "el.teu@email.cat",
+      "nl_btn": "Subscriure'm",
+      "nl_fine": "Mai no compartirem el teu correu. Sobretot perquè no el desem.",
+      "nl_no": "No, gràcies. Prefereixo un anus opac.",
+      "nl_done_title": "Fet! L'ull ja t'està mirant.",
+      "nl_done_text": "És broma: el teu correu no s'ha desat ni enviat enlloc. Però l'ull et mira igualment.",
       "promo_tag": "🎄 Promoció de Nadal",
       "promo_text": "Si portes un amic, et regalem una sessió de manteniment i un iogurt <em>(aquest cop amb túper inclòs)</em>.",
       "promo_cta": "Reserva",
@@ -687,71 +1818,106 @@
       "prev": "Anterior",
       "next": "Següent",
       "title": "Clínica El Resplandor · Solucions integrals per al teu anus"
-  };
-  const UI = {
-    es: { review: 'Opinión', excuses: [
-      "¡reservado! Es broma. Alberto está explicándole los subtonos a un desconocido en una fiesta.",
-      "solicitud recibida. Te llamarán. Te llamarán mucho.",
-      "estás en lista de espera. Bablo está preparando la tanda de yogures del domingo. Te avisa cuando enfríen.",
-      "estás en lista de espera. Posición: detrás de la madre de Alberto, que lleva años pidiéndole que pare.",
-    ]},
-    ca: { review: 'Opinió', excuses: [
-      "reservat! És broma. L'Alberto està explicant els subtons a un desconegut en una festa.",
-      "sol·licitud rebuda. Et trucaran. Et trucaran molt.",
-      "ets a la llista d'espera. En Bablo està preparant la tanda de iogurts del diumenge. T'avisarà quan es refredin.",
-      "ets a la llista d'espera. Posició: darrere de la mare de l'Alberto, que fa anys que li demana que pari.",
-    ]},
-  };
-  // Promo de Navidad: visible hasta CONFIG.promoEnd, se puede cerrar
-  const promo = document.getElementById('promo');
-  const promoEnd = new Date(CONFIG.promoEnd);
-  let promoClosed = false; try { promoClosed = sessionStorage.getItem('promoClosed') === '1'; } catch (e) {}
-  function updatePromo() {
-    const left = promoEnd - Date.now();
-    promo.hidden = promoClosed || left <= 0;
-    if (promo.hidden) return;
-    const days = Math.ceil(left / 86400000);
-    document.getElementById('promoCount').textContent = days <= 1
-      ? (lang === 'ca' ? '⏳ Últim dia!' : '⏳ ¡Último día!')
-      : (lang === 'ca' ? '⏳ Queden ' + days + ' dies' : '⏳ Quedan ' + days + ' días');
-  }
-  document.getElementById('promoClose').addEventListener('click', () => {
-    promoClosed = true; promo.hidden = true;
-    try { sessionStorage.setItem('promoClosed', '1'); } catch (e) {}
-  });
-
-  let lang = 'es';
-  function applyLang(l) {
-    lang = l === 'ca' ? 'ca' : 'es';
-    const t = k => (lang === 'ca' && CA[k] != null) ? CA[k] : ES[k];
-    document.documentElement.lang = lang;
-    document.title = t('title');
-    document.querySelectorAll('[data-i18n]').forEach(el => el.innerHTML = t(el.dataset.i18n));
-    document.querySelectorAll('[data-i18n-attr]').forEach(el => { const [a, k] = el.dataset.i18nAttr.split(':'); el.setAttribute(a, t(k)); });
-    fill('[data-alberto]', CONFIG.alberto.name);
-    fill('[data-bablo]', CONFIG.bablo.name);
-    fill('[data-city]', CONFIG.clinicCity);
-    CONFIG.testimonials.forEach((q, i) => {
-      cards[i].querySelector('blockquote').textContent = '"' + ((lang === 'ca' && q.quote_ca) || q.quote) + '"';
-      cards[i].querySelector('.who span').textContent = (lang === 'ca' && q.detail_ca) || q.detail;
+    };
+    const UI = {
+      es: {
+        review: 'Opinión', excuses: [
+          "¡reservado! Es broma. Alberto está explicándole los subtonos a un desconocido en una fiesta.",
+          "solicitud recibida. Te llamarán. Te llamarán mucho.",
+          "estás en lista de espera. Bablo está preparando la tanda de yogures del domingo. Te avisa cuando enfríen.",
+          "estás en lista de espera. Posición: detrás de la madre de Alberto, que lleva años pidiéndole que pare.",
+        ]
+      },
+      ca: {
+        review: 'Opinió', excuses: [
+          "reservat! És broma. L'Alberto està explicant els subtons a un desconegut en una festa.",
+          "sol·licitud rebuda. Et trucaran. Et trucaran molt.",
+          "ets a la llista d'espera. En Bablo està preparant la tanda de iogurts del diumenge. T'avisarà quan es refredin.",
+          "ets a la llista d'espera. Posició: darrere de la mare de l'Alberto, que fa anys que li demana que pari.",
+        ]
+      },
+    };
+    // Promo de Navidad: visible hasta CONFIG.promoEnd, se puede cerrar
+    const promo = document.getElementById('promo');
+    const promoEnd = new Date(CONFIG.promoEnd);
+    let promoClosed = false; try { promoClosed = sessionStorage.getItem('promoClosed') === '1'; } catch (e) { }
+    function updatePromo() {
+      const left = promoEnd - Date.now();
+      promo.hidden = promoClosed || left <= 0;
+      if (promo.hidden) return;
+      const days = Math.ceil(left / 86400000);
+      document.getElementById('promoCount').textContent = days <= 1
+        ? (lang === 'ca' ? '⏳ Últim dia!' : '⏳ ¡Último día!')
+        : (lang === 'ca' ? '⏳ Queden ' + days + ' dies' : '⏳ Quedan ' + days + ' días');
+    }
+    document.getElementById('promoClose').addEventListener('click', () => {
+      promoClosed = true; promo.hidden = true;
+      try { sessionStorage.setItem('promoClosed', '1'); } catch (e) { }
     });
-    [...dotsBox.children].forEach((d, i) => d.setAttribute('aria-label', UI[lang].review + ' ' + (i + 1)));
-    document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
-    document.getElementById('toast').textContent = '';
-    updatePromo();
-    try { localStorage.setItem('lang', lang); } catch (e) {}
-  }
-  document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
-  // Idioma inicial: ?lang=ca en la URL > elección guardada > idioma del navegador
-  let saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
-  applyLang(new URLSearchParams(location.search).get('lang') || saved || ((navigator.language || '').startsWith('ca') ? 'ca' : 'es'));
 
-  document.getElementById('bookForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const name = e.target.querySelector('input').value;
-    const ex = UI[lang].excuses;
-    document.getElementById('toast').textContent = name + ", " + ex[Math.floor(Math.random() * ex.length)];
-  });
-</script>
+    // Newsletter: aparece una vez por visita al bajar ~35% de la página
+    const nl = document.getElementById('nl');
+    let nlSeen = false; try { nlSeen = sessionStorage.getItem('nlSeen') === '1' || localStorage.getItem('nlDone') === '1'; } catch (e) { }
+    function openNl() {
+      nlSeen = true; try { sessionStorage.setItem('nlSeen', '1'); } catch (e) { }
+      nl.hidden = false; document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => requestAnimationFrame(() => nl.classList.add('show')));
+    }
+    function closeNl() {
+      nl.classList.remove('show'); document.body.style.overflow = '';
+      setTimeout(() => nl.hidden = true, 350);
+    }
+    addEventListener('scroll', () => {
+      if (nlSeen) return;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      if (max > 0 && scrollY / max > 0.35) openNl();
+    }, { passive: true });
+    document.getElementById('nlX').onclick = closeNl;
+    document.getElementById('nlNo').onclick = closeNl;
+    nl.addEventListener('click', e => { if (e.target === nl) closeNl(); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !nl.hidden) closeNl(); });
+    document.getElementById('nlForm').addEventListener('submit', e => {
+      e.preventDefault();               // no se envía nada a ningún sitio
+      e.target.reset();
+      document.getElementById('nlStart').hidden = true;
+      document.getElementById('nlDone').hidden = false;
+      try { localStorage.setItem('nlDone', '1'); } catch (err) { }
+      setTimeout(closeNl, 3500);
+    });
+
+    let lang = 'es';
+    function applyLang(l) {
+      lang = l === 'ca' ? 'ca' : 'es';
+      const t = k => (lang === 'ca' && CA[k] != null) ? CA[k] : ES[k];
+      document.documentElement.lang = lang;
+      document.title = t('title');
+      document.querySelectorAll('[data-i18n]').forEach(el => el.innerHTML = t(el.dataset.i18n));
+      document.querySelectorAll('[data-i18n-attr]').forEach(el => { const [a, k] = el.dataset.i18nAttr.split(':'); el.setAttribute(a, t(k)); });
+      fill('[data-alberto]', CONFIG.alberto.name);
+      fill('[data-bablo]', CONFIG.bablo.name);
+      fill('[data-city]', CONFIG.clinicCity);
+      CONFIG.testimonials.forEach((q, i) => {
+        cards[i].querySelector('blockquote').textContent = '"' + ((lang === 'ca' && q.quote_ca) || q.quote) + '"';
+        cards[i].querySelector('.who span').textContent = (lang === 'ca' && q.detail_ca) || q.detail;
+      });
+      [...dotsBox.children].forEach((d, i) => d.setAttribute('aria-label', UI[lang].review + ' ' + (i + 1)));
+      document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+      document.getElementById('toast').textContent = '';
+      updatePromo();
+      try { localStorage.setItem('lang', lang); } catch (e) { }
+    }
+    document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+    // Idioma inicial: ?lang=ca en la URL > elección guardada > idioma del navegador
+    let saved = null; try { saved = localStorage.getItem('lang'); } catch (e) { }
+    applyLang(new URLSearchParams(location.search).get('lang') || saved || ((navigator.language || '').startsWith('ca') ? 'ca' : 'es'));
+
+    document.getElementById('bookForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = e.target.querySelector('input').value;
+      const ex = UI[lang].excuses;
+      document.getElementById('toast').textContent = name + ", " + ex[Math.floor(Math.random() * ex.length)];
+    });
+  </script>
 </body>
+
 </html>
