@@ -708,6 +708,7 @@
       margin-top: 40px;
       touch-action: pan-y;
       user-select: none;
+      isolation: isolate; /* keeps the card z-indexes local, so cards never cover the sticky nav */
     }
 
     .quote {
