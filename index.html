@@ -662,6 +662,53 @@
       font-size: 14px;
     }
 
+    /* Video */
+    .video-sec {
+      background: var(--ink);
+      color: var(--pearl);
+    }
+
+    .video-sec .wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      align-items: center;
+      gap: 72px;
+    }
+
+    .video-sec .section-sub {
+      color: var(--gold-soft);
+      opacity: .8;
+    }
+
+    .video-frame {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--gold-light);
+      background: #000;
+      box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .7);
+    }
+
+    .video-frame video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @media (max-width: 860px) {
+      .video-sec .wrap {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 40px;
+      }
+
+      .video-frame {
+        justify-self: center;
+        max-width: 320px;
+      }
+    }
+
     /* Testimonials */
     .carousel-head {
       display: flex;
@@ -1695,6 +1742,19 @@
     </div>
   </section>
 
+  <section id="video" class="video-sec">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow" data-i18n="video_eyebrow">En sus propias palabras</div>
+        <h2 class="section-title" data-i18n="video_title">Te lo explicamos en 39 segundos</h2>
+        <p class="section-sub" data-i18n="video_sub">Es la versión corta. La larga dura una cena de Navidad entera.</p>
+      </div>
+      <div class="video-frame">
+        <video src="clinic-video.mp4" poster="clinic-video-poster.jpg" controls playsinline preload="none"></video>
+      </div>
+    </div>
+  </section>
+
   <section id="reviews">
     <div class="wrap">
       <div class="eyebrow" data-i18n="rev_eyebrow">Gente real. Resultados reales.*</div>
@@ -1974,6 +2034,9 @@
       "s3_desc": "Per fora, fórmula secreta. Per dins, iogurt casolà. Possiblement tots dos siguin només entusiasme.",
       "s4_name": "Equilibri",
       "s4_desc": "Surt brillant per fora i estable per dins. Tècnicament la mateixa persona. Espiritualment, una altra.",
+      "video_eyebrow": "En les seves pròpies paraules",
+      "video_title": "T'ho expliquem en 39 segons",
+      "video_sub": "És la versió curta. La llarga dura un sopar de Nadal sencer.",
       "rev_eyebrow": "Gent real. Resultats reals.*",
       "rev_title": "No et refiïs només de la seva paraula",
       "rev_sub": "Te la donaran igualment. Diverses vegades. Això és el que diuen els nostres clients.",
