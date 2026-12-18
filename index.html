@@ -550,6 +550,46 @@
       border-color: var(--sage-soft);
     }
 
+    /* Tarjeta a todo el ancho (línea Oso): icono | texto | precio */
+    @media (min-width: 641px) {
+      .card.wide {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) 240px;
+        grid-template-areas:
+          "icon name price"
+          "icon shade price"
+          "icon desc price";
+        column-gap: 32px;
+        align-items: start;
+        padding: 32px 36px;
+      }
+
+      .card.wide .icon {
+        grid-area: icon;
+        font-size: 48px;
+        margin: 0;
+        align-self: center;
+      }
+
+      .card.wide h3 { grid-area: name; }
+      .card.wide .shade { grid-area: shade; }
+      .card.wide p { grid-area: desc; max-width: 560px; }
+
+      .card.wide .price {
+        grid-area: price;
+        align-self: center;
+        margin: 0;
+        padding: 8px 0 8px 32px;
+        border-top: none;
+        border-left: 1px solid var(--line);
+      }
+
+      .flora .card.wide .price {
+        border-left-color: var(--sage-soft);
+      }
+    }
+
     .flora .card .shade {
       color: var(--sage);
     }
@@ -1641,6 +1681,14 @@
             <div class="price" data-i18n="t4_price">Precio a consultar<small>(si preguntas, no parará de hablar)</small>
             </div>
           </div>
+          <div class="card wide">
+            <div class="icon">🐻</div>
+            <h3 data-i18n="t5_name">Ojo del Oso</h3>
+            <div class="shade" data-i18n="t5_shade">Bärenauge · Para pacientes con pelaje</div>
+            <p data-i18n="t5_desc">Para quienes tienen un ano peludo. Alberto no depila: peina, abrillanta y despeja la
+              mirada del oso. El nombre va en alemán porque va por la página 4 de <em>Das Kapital</em>.</p>
+            <div class="price">€89<small data-i18n="t5_note">por mechón</small></div>
+          </div>
         </div>
       </div>
 
@@ -1681,6 +1729,14 @@
             <p data-i18n="n4_desc">Porcelana Prestige por fuera, doce yogures por dentro. El único tratamiento que te
               deja brillante <em>y</em> estable. Armonía total.</p>
             <div class="price">€499<small data-i18n="n4_note">incluye cucharilla</small></div>
+          </div>
+          <div class="card wide">
+            <div class="icon">🍓</div>
+            <h3 data-i18n="n5_name">Menú del Oso</h3>
+            <div class="shade" data-i18n="n5_shade">Tono: Frutos rojos con vainilla</div>
+            <p data-i18n="n5_desc">Los osos se pasan el verano comiendo frutos rojos. Bablo también, pero con helado de
+              vainilla casero y una alergia a la fructosa. El oso hiberna tranquilo. Bablo no sale del baño.</p>
+            <div class="price">€6,90<small data-i18n="n5_note">por bola · Ruta de Baños incluida</small></div>
           </div>
         </div>
       </div>
@@ -1826,10 +1882,12 @@
             <option data-i18n="t2_name">Nácar Imperial</option>
             <option data-i18n="t3_name">Porcelana Prestige</option>
             <option>La Supernova</option>
+            <option data-i18n="t5_name">Ojo del Oso</option>
           </optgroup>
           <optgroup label="Interior · Nutrición" data-i18n-attr="label:opt_int">
             <option data-i18n="n2_name">Yogur Batch Cooking</option>
             <option data-i18n="n3_name">Ruta de Baños</option>
+            <option data-i18n="n5_name">Menú del Oso</option>
             <option data-i18n="n4_name">Plan Integral Ano Sano</option>
           </optgroup>
         </select>
@@ -2020,6 +2078,14 @@
       "n4_shade": "★ Combo · Per fora i per dins",
       "n4_desc": "Porcellana Prestige per fora, dotze iogurts per dins. L'únic tractament que et deixa brillant <em>i</em> estable. Harmonia total.",
       "n4_note": "inclou culleradeta",
+      "t5_name": "Ull de l'Ós",
+      "t5_shade": "Bärenauge · Per a pacients amb pelatge",
+      "t5_desc": "Per a qui té un anus pelut. L'Alberto no depila: pentina, abrillanta i aclareix la mirada de l'ós. El nom va en alemany perquè va per la pàgina 4 de <em>Das Kapital</em>.",
+      "t5_note": "per floc",
+      "n5_name": "Menú de l'Ós",
+      "n5_shade": "To: Fruits vermells amb vainilla",
+      "n5_desc": "Els óssos es passen l'estiu menjant fruits vermells. En Bablo també, però amb gelat de vainilla casolà i una al·lèrgia a la fructosa. L'ós hiberna tranquil. En Bablo no surt del lavabo.",
+      "n5_note": "per bola · Ruta de Lavabos inclosa",
       "team_eyebrow": "L'Equip",
       "team_title": "Dos especialistes. Un sol anus.",
       "alberto_role": "Director de Brillantor · Exterior",
